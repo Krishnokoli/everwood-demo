@@ -18,7 +18,7 @@ Global on every page:
 3. Featured projects: 3 draft project groupings in an asymmetric grid, each linking to its case study.
 4. Services as image tiles: six tiles, one line each, linking to service pages.
 5. Process teaser: the 5 steps in one row, link to Process.
-6. One testimonial attached to its project (quote, name, project link, photo).
+6. One testimonial attached to its project: Sarah's stair remodel quote beside stair photography, linked to Staircases until the owner confirms which project is hers. Tyler Harrison's quote (trade partner) appears on About.
 7. Where we work: four regions with their towns (see decision below).
 8. About teaser: family line plus photo, link to About.
 9. Journal teaser: 3 posts, no dates.
@@ -53,7 +53,7 @@ Global on every page:
 **Action:** open a service.
 
 1. Intro line.
-2. Six image tiles, one line each: Custom patterned flooring · Staircases and recaps · Reclaimed hardwood · Flush mount vents · Custom finishes · (Installation is covered by Process, see note).
+2. Six image tiles, one line each: Patterned flooring · Staircases and recaps · Reclaimed hardwood · Flush mount vents · Custom finishes · Installation (links to Process).
 3. Link to Process: "How every job runs".
 4. CTA.
 
@@ -66,7 +66,13 @@ Note: the brief says Process replaces "Professional Installation" as a service. 
 1. Hero image with service name and one-line promise.
 2. 3 to 4 outcome bullets.
 3. Related projects (from Work collection).
-4. Short FAQ for that service (native details/summary).
+4. Short FAQ for that service (native details/summary). Allocation of the 9 existing FAQs:
+   - Patterned flooring: social media pattern (07), DIY install (02)
+   - Reclaimed hardwood: environmentally friendly (03), humidity (05)
+   - Custom finishes: sanding mess (01), cleaning (06)
+   - Staircases and recaps: none on the old site; placeholder questions for the owner
+   - Flush mount vents: none; placeholder questions for the owner
+   - Start a project: travel (09), commercial spaces (08), basements (04)
 5. Journal link for the long read.
 6. CTA.
 
@@ -83,7 +89,7 @@ Note: the brief says Process replaces "Professional Installation" as a service. 
 **Purpose:** the family behind the work, as trust.
 **Action:** Start a project.
 
-1. Intro: family story in two lines.
+1. Intro: family story in two lines (Garnet Gaudet and his father-in-law Neil).
 2. Growth rings: tree cross-section, rings as milestones (placeholders for unknown dates), photo and caption per ring.
 3. Values or how they work, three short points.
 4. Link to Where we work (Home) and Process.
@@ -95,6 +101,12 @@ Note: the brief says Process replaces "Professional Installation" as a service. 
 
 1. Intro line.
 2. Post list: large editorial cards. Designed to look intentional with 3 to 4 posts (one feature plus a row).
+
+Seed posts, each rewritten from existing service text:
+- "Herringbone, chevron or Versailles: how to choose" (from Patterned Flooring) → Patterned flooring, Project B
+- "Why reclaimed wood behaves differently" (from Reclaimed Hardwood) → Reclaimed hardwood, Project A
+- "Oil stain or penetrating oil: choosing a finish" (from Custom Finishes) → Custom finishes, Project C
+- "Recap or rebuild: what your stairs need" (from Staircases and Recaps) → Staircases, Project D
 
 ## Journal post `/journal/[post]/`
 1. Title, read time, hero image.

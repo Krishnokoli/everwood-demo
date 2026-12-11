@@ -1,0 +1,47 @@
+---
+import Wordmark from './Wordmark.astro';
+import { nav, regions, site, startPath } from '../lib/site';
+import { url } from '../lib/url';
+---
+<footer class="on-dark bg-walnut pb-28 pt-20 text-paper lg:pb-12">
+  <div class="wrap">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <Wordmark tone="light" />
+        <p class="mt-6 max-w-sm text-paper/80">
+          Based in Grand Valley, Ontario. A family business making floors and stairs by hand.
+        </p>
+        <a href={url(startPath)} class="btn btn-primary mt-8">Start a project</a>
+      </div>
+
+      <div class="grid gap-10 sm:grid-cols-3 lg:col-span-7">
+        <div>
+          <h2 class="t-eyebrow text-paper-muted">Visit</h2>
+          <ul class="mt-4 space-y-2">
+            {nav.map((item) => <li><a href={url(item.path)} class="link">{item.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="t-eyebrow text-paper-muted">Talk to us</h2>
+          <ul class="mt-4 space-y-2">
+            <li><a href={site.phoneHref} class="link">{site.phoneDisplay}</a></li>
+            <li><span class="placeholder">{site.emailPlaceholder}</span></li>
+            <li><a href={site.instagram} class="link" rel="noopener">Instagram</a></li>
+            <li><a href={site.facebook} class="link" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="t-eyebrow text-paper-muted">Where we work</h2>
+          <ul class="mt-4 space-y-2 text-paper/80">
+            {regions.map((r) => <li>{r.name}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col gap-3 border-t border-paper/15 pt-6 text-[0.8125rem] text-paper/70 sm:flex-row sm:justify-between">
+      <p>&copy; {new Date().getFullYear()} {site.name}. Based in Grand Valley, Ontario.</p>
+      <p>Redesign demo. Not the live business site.</p>
+    </div>
+  </div>
+</footer>

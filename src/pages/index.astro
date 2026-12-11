@@ -1,0 +1,309 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { img } from '../lib/images';
+import { url } from '../lib/url';
+import { regions, site, startPath } from '../lib/site';
+
+const projects = (await getCollection('work')).filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('journal')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+
+const steps = [
+  { title: 'First visit', text: 'We come to you, laser-measure the rooms and talk through what you want.' },
+  { title: 'Design and samples', text: 'We lay out the pattern for your rooms and test stain samples on your own floor.' },
+  { title: 'Preparation', text: 'We check the subfloor for squeaks, moisture and flatness before a board goes down.' },
+  { title: 'Installation', text: 'Each board is fitted, undercut and scribed to your space.' },
+  { title: 'Finishing and care', text: 'Three coats of finish, then we show you how to keep it looking new.' },
+];
+
+// Asymmetric 7/5 rhythm for the featured grid.
+const layout = [
+  { col: 'lg:col-span-7', ratio: 'landscape', offset: '' },
+  { col: 'lg:col-span-5', ratio: 'portrait', offset: 'lg:mt-32' },
+  { col: 'lg:col-span-5', ratio: 'portrait', offset: '' },
+  { col: 'lg:col-span-7', ratio: 'landscape', offset: 'lg:mt-24' },
+] as const;
+---
+<BaseLayout>
+  <!-- 1. Hero (static for Checkpoint 2; the scroll-built herringbone arrives at Checkpoint 4) -->
+  <section class="on-image relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-walnut text-paper lg:min-h-[calc(100svh-84px)]" aria-labelledby="hero-title">
+    <Picture
+      src={img('walnut-floating-steps-flush-vent.jpg')}
+      alt="Two thick walnut block steps rising from a pale hardwood floor, with a flush vent cut into the floor at their base."
+      widths={[640, 960, 1440, 1920, 2560]}
+      sizes="100vw"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-10 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-walnut/90 via-walnut/50 to-walnut/20" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-walnut/70 via-walnut/30 to-transparent" aria-hidden="true"></div>
+    <div class="wrap pb-16 pt-40 lg:pb-24">
+      <p class="t-eyebrow text-paper-muted">Grand Valley, Ontario · Family run</p>
+      <h1 id="hero-title" class="t-display mt-5 max-w-[14ch]">Floors and stairs, made by hand to outlast the house.</h1>
+      <p class="t-lede mt-6 max-w-xl text-paper/90">
+        Patterned floors, staircases and reclaimed hardwood, laid out and finished by the same small team from first measure to last coat.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href={url(startPath)} class="btn btn-primary">Start a project</a>
+        <a href={url('work/')} class="btn btn-ghost-light">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Proof strip -->
+  <section aria-label="At a glance" class="border-b border-line">
+    <div class="wrap">
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-3 lg:grid-cols-5 lg:py-14">
+        <li>
+          <p class="t-h3">Grand Valley</p>
+          <p class="t-small mt-2 text-walnut-soft">Based in Dufferin County, working from Guelph to Muskoka</p>
+        </li>
+        <li>
+          <p class="t-h3">Red Seal</p>
+          <p class="t-small mt-2 text-walnut-soft">Certified in finish carpentry</p>
+        </li>
+        <li>
+          <p class="t-h3"><Placeholder text="[Years: confirm]" /></p>
+          <p class="t-small mt-2 text-walnut-soft">Years in business</p>
+        </li>
+        <li>
+          <p class="t-h3"><Placeholder text="[Count: confirm]" /></p>
+          <p class="t-small mt-2 text-walnut-soft">Projects completed</p>
+        </li>
+        <li class="col-span-2 md:col-span-1">
+          <p class="t-h3"><Placeholder text="[Rating: confirm]" /></p>
+          <p class="t-small mt-2 text-walnut-soft">Rating on Google</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Featured projects -->
+  <section class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="t-eyebrow text-brass-ink">Selected work</p>
+          <h2 id="work-title" class="t-h1 mt-4 max-w-[16ch]">Every floor is laid out for the room it lives in.</h2>
+        </div>
+        <a href={url('work/')} class="link link-arrow shrink-0 self-start font-semibold md:self-auto">All projects</a>
+      </div>
+      <div class="mt-16 grid gap-x-8 gap-y-16 lg:grid-cols-12 lg:gap-y-20">
+        {projects.map((project, i) => {
+          const l = layout[i % layout.length];
+          return (
+            <div class:list={[l.col, l.offset]}>
+              <ProjectCard project={project} ratio={l.ratio} sizes={l.col === 'lg:col-span-7' ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 42vw, 100vw'} />
+            </div>
+          );
+        })}
+      </div>
+      <p class="t-small mt-16 max-w-2xl text-walnut-soft">
+        Projects marked "Draft grouping" are photos from the current site, grouped by eye. The owner will confirm each one.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Services as image tiles -->
+  <section class="section bg-paper-deep" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="t-eyebrow text-brass-ink">Services</p>
+          <h2 id="services-title" class="t-h1 mt-4">Six ways we work with wood.</h2>
+        </div>
+        <p class="t-lede self-end text-walnut-soft lg:col-span-6 lg:col-start-7">
+          From one flush vent to a whole house of herringbone, the same hands measure, lay and finish the work.
+        </p>
+      </div>
+      <ul class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => (
+          <li>
+            <a href={url(s.data.href ?? `services/${s.id}/`)} class="group block">
+              <div class="img-zoom aspect-[4/3] bg-paper">
+                <Picture
+                  src={img(s.data.cover)}
+                  alt=""
+                  widths={[400, 640, 900]}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                  formats={['avif', 'webp']}
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <h3 class="t-h3 mt-5"><span class="link link-arrow">{s.data.title}</span></h3>
+              <p class="mt-2 text-walnut-soft">{s.data.line}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Process teaser -->
+  <section class="section" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="t-eyebrow text-brass-ink">How a job runs</p>
+          <h2 id="process-title" class="t-h1 mt-4 max-w-[18ch]">Five steps, one team, no surprises.</h2>
+        </div>
+        <a href={url('process/')} class="link link-arrow shrink-0 self-start font-semibold md:self-auto">See the process</a>
+      </div>
+      <ol class="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+        {steps.map((step, i) => (
+          <li>
+            <p class="t-numeral text-brass" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="t-h3 mt-5">{step.title}</h3>
+            <p class="mt-3 text-walnut-soft">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Testimonial attached to its project -->
+  <section class="on-dark bg-walnut text-paper" aria-labelledby="testimonial-title">
+    <div class="grid lg:grid-cols-12">
+      <figure class="relative aspect-[4/3] lg:col-span-6 lg:aspect-auto lg:min-h-[640px]">
+        <Picture
+          src={img('dark-staircase-switchback-overhead.jpg')}
+          alt="Looking down a switchback staircase with dark-stained treads and white balusters."
+          widths={[640, 960, 1400]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          formats={['avif', 'webp']}
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+        <figcaption class="wrap absolute bottom-0 left-0 !px-5 pb-4 lg:!px-8">
+          <span class="t-small inline-block bg-walnut/85 px-3 py-1.5 text-paper">
+            Stair work by Everwood. <Placeholder text="[Sarah's project photo: confirm with owner]" />
+          </span>
+        </figcaption>
+      </figure>
+      <div class="flex items-center lg:col-span-6">
+        <div class="px-[clamp(20px,5vw,72px)] py-20 lg:py-28">
+          <h2 id="testimonial-title" class="t-eyebrow text-paper-muted">A stair remodel, in the client's words</h2>
+          <blockquote class="mt-8">
+            <p class="font-serif text-[clamp(1.5rem,2.6vw,2.25rem)] font-[340] leading-[1.25]">
+              &ldquo;Garnet came on site, was professional and gave us great feedback on what our options were, taking into account more than just the stairs, how it would impact the existing flooring and handrails. &hellip; You won't be disappointed with their work or their process.&rdquo;
+            </p>
+          </blockquote>
+          <p class="mt-8 font-semibold">Sarah, Homeowner</p>
+          <p class="t-small text-paper-muted">Complicated stair remodel in a custom built home</p>
+          <a href={url('services/staircases-and-recaps/')} class="link link-arrow mt-8 inline-block font-semibold text-paper">Staircases and recaps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Where we work -->
+  <section class="section" aria-labelledby="where-title">
+    <div class="wrap grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="t-eyebrow text-brass-ink">Where we work</p>
+        <h2 id="where-title" class="t-h1 mt-4">Based in Grand Valley. Glad to travel.</h2>
+        <p class="t-lede mt-6 text-walnut-soft">
+          Our workshop is in Dufferin County. We regularly work across these regions, and further for the right project.
+        </p>
+      </div>
+      <ul class="grid gap-px self-end overflow-hidden border border-line bg-line sm:grid-cols-2 lg:col-span-7">
+        {regions.map((r) => (
+          <li class="bg-paper p-7">
+            <h3 class="t-eyebrow text-brass-ink">{r.name}</h3>
+            <p class="mt-3 font-serif text-[1.375rem] leading-snug">{r.towns.join(' · ')}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. About teaser -->
+  <section class="section bg-paper-deep" aria-labelledby="about-title">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <Picture
+          src={img('everwood-team-portrait.jpg')}
+          alt="Three members of the Everwood team standing in front of a brick wall on a newly laid floor."
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          formats={['avif', 'webp']}
+          class="aspect-square w-full object-cover"
+        />
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8">
+        <p class="t-eyebrow text-brass-ink">The family behind the floors</p>
+        <h2 id="about-title" class="t-h1 mt-4">A farm kid who always wanted to work with wood.</h2>
+        <p class="mt-6 text-walnut-soft">
+          Garnet Gaudet grew up on a working farm, earned his Red Seal in finish carpentry and spent years in high-end cabinetry and furniture making. He started Everwood with his father-in-law, Neil, who brings over 30 years of woodworking of his own.
+        </p>
+        <a href={url('about/')} class="link link-arrow mt-8 inline-block font-semibold">Our story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Journal teaser (no dates on the homepage) -->
+  <section class="section" aria-labelledby="journal-title">
+    <div class="wrap">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="t-eyebrow text-brass-ink">Journal</p>
+          <h2 id="journal-title" class="t-h1 mt-4 max-w-[18ch]">Notes from the floor.</h2>
+        </div>
+        <a href={url('journal/')} class="link link-arrow shrink-0 self-start font-semibold md:self-auto">All notes</a>
+      </div>
+      <ul class="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+        {posts.map((p) => (
+          <li>
+            <a href={url(`journal/${p.id}/`)} class="group block">
+              <div class="img-zoom aspect-[4/5] bg-paper-deep">
+                <Picture
+                  src={img(p.data.cover)}
+                  alt=""
+                  widths={[400, 640, 900]}
+                  sizes="(min-width: 768px) 30vw, 100vw"
+                  formats={['avif', 'webp']}
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <h3 class="t-h3 mt-5">{p.data.title}</h3>
+              <p class="mt-2 text-walnut-soft">{p.data.excerpt}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10. Closing CTA: what happens next -->
+  <section class="on-dark section bg-walnut text-paper" aria-labelledby="cta-title">
+    <div class="wrap grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h2 id="cta-title" class="t-h1">Tell us about your floor.</h2>
+        <p class="t-lede mt-6 text-paper/85">A few questions about the space, the timing and the budget. It takes about two minutes.</p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href={url(startPath)} class="btn btn-primary">Start a project</a>
+          <a href={site.phoneHref} class="btn btn-ghost-light">Call {site.phoneDisplay}</a>
+        </div>
+      </div>
+      <ol class="grid gap-10 lg:col-span-6 lg:col-start-7">
+        <li class="grid grid-cols-[auto_1fr] gap-6 border-t border-paper/20 pt-6">
+          <span class="t-numeral text-brass" aria-hidden="true">01</span>
+          <div><h3 class="t-h3">You tell us what you have in mind</h3><p class="mt-2 text-paper/80">Room, pattern, timing and photos if you have them.</p></div>
+        </li>
+        <li class="grid grid-cols-[auto_1fr] gap-6 border-t border-paper/20 pt-6">
+          <span class="t-numeral text-brass" aria-hidden="true">02</span>
+          <div><h3 class="t-h3">We call you back</h3><p class="mt-2 text-paper/80">Usually within <Placeholder text="[Response time: confirm with owner]" />, to talk it through.</p></div>
+        </li>
+        <li class="grid grid-cols-[auto_1fr] gap-6 border-t border-paper/20 pt-6">
+          <span class="t-numeral text-brass" aria-hidden="true">03</span>
+          <div><h3 class="t-h3">We visit and measure</h3><p class="mt-2 text-paper/80">Garnet comes to your home, measures and walks you through the options.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

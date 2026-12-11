@@ -43,8 +43,8 @@ We pride ourselves in our work and give close attention to detail. Our team here
 
 ## Images on this page
 
-- `public/images/chevron-light-floor-closeup.jpg`
-- `public/images/open-stair-glass-rail-square.jpg`
-- `public/images/team-installing-floor-square.jpg`
-- `public/images/custom-finish-stain-sample-boards-square.jpg`
-- `public/images/everwood-team-portrait.jpg`
+- `src/assets/images/chevron-light-floor-closeup.jpg`
+- `src/assets/images/open-stair-glass-rail-square.jpg`
+- `src/assets/images/team-installing-floor-square.jpg`
+- `src/assets/images/custom-finish-stain-sample-boards-square.jpg`
+- `src/assets/images/everwood-team-portrait.jpg`

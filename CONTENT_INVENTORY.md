@@ -1,6 +1,6 @@
 # Content inventory
 
-Crawled 2026-12-11 from https://everwoodcustomcontracting.com (12 pages plus 25 empty `/photo/` and 3 empty `/photo-tags/` CMS stubs listed in its sitemap.xml). Raw text lives in `content/`, images in `public/images/`. Contact sheets for review: `docs/review/`.
+Crawled 2026-12-11 from https://everwoodcustomcontracting.com (12 pages plus 25 empty `/photo/` and 3 empty `/photo-tags/` CMS stubs listed in its sitemap.xml). Raw text lives in `content/`, images in `src/assets/images/`. Contact sheets for review: `docs/review/`.
 
 ## 1. Pages crawled
 
@@ -61,7 +61,7 @@ The home page also shows shortened excerpts of each; those are stored in each fi
 
 Homepage pairing for Checkpoint 2: **Sarah's quote with the stair photography**, labelled "Staircase remodel" with no location, until the owner confirms which project is hers.
 
-## 4. Images (49 saved, `public/images/`)
+## 4. Images (49 saved, `src/assets/images/`)
 
 Originals up to 6000px and 8 MB. Saved at max 2560px, JPEG quality 85, orientation corrected. Astro's image pipeline will make responsive sizes at build time.
 

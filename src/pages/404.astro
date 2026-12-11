@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+<BaseLayout title="Page not found">
+  <section class="section">
+    <div class="wrap max-w-3xl">
+      <p class="t-eyebrow text-brass-ink">404</p>
+      <h1 class="t-h1 mt-4">This board hasn't been laid yet.</h1>
+      <p class="t-lede mt-6 text-walnut-soft">
+        This page is part of the next build of the demo. The homepage is ready to review.
+      </p>
+      <a href={url()} class="btn btn-secondary mt-10">Back to the homepage</a>
+    </div>
+  </section>
+</BaseLayout>

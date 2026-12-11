@@ -1,0 +1,140 @@
+---
+import Wordmark from './Wordmark.astro';
+import { nav, startPath, site } from '../lib/site';
+import { url, isActive } from '../lib/url';
+const current = Astro.url.pathname;
+---
+<header class="site-header sticky top-0 z-40 border-b border-transparent bg-paper/95 backdrop-blur-sm">
+  <div class="wrap flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
+    <a href={url()} class="shrink-0" aria-label={`${site.name}, home`}>
+      <Wordmark />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-9">
+        {nav.map((item) => {
+          const active = isActive(current, item.path);
+          return (
+            <li>
+              <a
+                href={url(item.path)}
+                class:list={['nav-link text-[0.9375rem] font-medium', active && 'is-active']}
+                aria-current={active ? 'page' : undefined}
+              >{item.label}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={url(startPath)} class="btn btn-primary hidden !min-h-[44px] !px-5 sm:inline-flex">Start a project</a>
+      <button
+        type="button"
+        class="menu-toggle inline-flex h-11 w-11 items-center justify-center lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="sr-only" data-menu-label>Open menu</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Full-screen menu panel (mobile and tablet). Not a dropdown: a flat list of the same five links. -->
+  <div id="mobile-menu" class="mobile-menu on-dark lg:hidden" hidden data-menu>
+    <nav aria-label="Main" class="wrap flex h-full flex-col justify-between pb-10 pt-6">
+      <ul class="flex flex-col gap-1">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={url(item.path)}
+              class="block py-2 font-serif text-[2.5rem] font-[360] leading-tight text-paper"
+              aria-current={isActive(current, item.path) ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-col gap-4">
+        <a href={url(startPath)} class="btn btn-primary w-full">Start a project</a>
+        <a href={site.phoneHref} class="btn btn-ghost-light w-full">Call {site.phoneDisplay}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header.is-scrolled { border-bottom-color: var(--color-line); }
+  .nav-link {
+    position: relative;
+    padding-block: 0.5rem;
+    color: var(--color-walnut);
+    text-decoration: none;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.2rem;
+    height: 1px;
+    background: var(--color-brass);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 400ms var(--ease-plane);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after { transform: scaleX(1); }
+
+  .menu-icon { position: relative; display: block; width: 24px; height: 10px; }
+  .menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--color-walnut);
+    transition: transform 300ms var(--ease-plane), top 300ms var(--ease-plane);
+  }
+  .menu-icon span:first-child { top: 0; }
+  .menu-icon span:last-child { top: 8.5px; }
+  [aria-expanded='true'] .menu-icon span:first-child { top: 4.25px; transform: rotate(45deg); }
+  [aria-expanded='true'] .menu-icon span:last-child { top: 4.25px; transform: rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 72px 0 0 0;
+    background: var(--color-walnut);
+    overflow-y: auto;
+  }
+  .mobile-menu a[aria-current='page'] { color: var(--color-paper-muted); }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

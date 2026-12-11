@@ -41,11 +41,11 @@ To add subtle touches on your straight lay floor we can add borders, inlays, or 
 
 ## Images on this page
 
-- `public/images/chevron-light-floor-banner.jpg`
-- `public/images/reclaimed-herringbone-flush-vent.jpg`
-- `public/images/chevron-floor-dining.jpg`
-- `public/images/end-grain-block-floor.jpg`
-- `public/images/random-width-reclaimed-library.jpg`
-- `public/images/hex-tile-into-reclaimed-wood.jpg`
-- `public/images/versailles-pattern-dark-floor.jpg`
-- `public/images/border-inlay-detail.jpg`
+- `src/assets/images/chevron-light-floor-banner.jpg`
+- `src/assets/images/reclaimed-herringbone-flush-vent.jpg`
+- `src/assets/images/chevron-floor-dining.jpg`
+- `src/assets/images/end-grain-block-floor.jpg`
+- `src/assets/images/random-width-reclaimed-library.jpg`
+- `src/assets/images/hex-tile-into-reclaimed-wood.jpg`
+- `src/assets/images/versailles-pattern-dark-floor.jpg`
+- `src/assets/images/border-inlay-detail.jpg`

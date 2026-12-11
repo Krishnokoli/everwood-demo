@@ -23,4 +23,4 @@ We design and build the stairs exactly to your needs. We eliminate unnecessary c
 
 ## Images on this page
 
-- `public/images/walnut-block-steps-banner.jpg`
+- `src/assets/images/walnut-block-steps-banner.jpg`

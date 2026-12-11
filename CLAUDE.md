@@ -50,3 +50,12 @@ Every animation respects `prefers-reduced-motion` and falls back to a still imag
 - No AI-tool credits, watermarks or generator meta tags anywhere.
 - Quality bar: WCAG 2.2 AA, semantic HTML, keyboard-accessible slider and Pattern Studio, Lighthouse mobile 90+ (performance, accessibility), responsive from 360px, images optimized with Astro's image tools.
 - Commit after each completed step with a clear message.
+
+## Project map
+
+- Photos: `src/assets/images/` (moved from `public/images/` so Astro can optimize them). Look up by file name with `img()` from `src/lib/images.ts`.
+- Internal links: `url()` from `src/lib/url.ts`. Site facts, nav and regions: `src/lib/site.ts`.
+- Collections: `src/content/{work,services,journal}` (schema in `src/content.config.ts`). Raw crawl of the old site stays in `content/` as source material.
+- Placeholders: `<Placeholder text="[...]" />`, and log each in `OPEN_QUESTIONS.md`.
+- Dev: `npm run dev` then http://localhost:4321/everwood-demo/ (Astro 7 runs it in the background; stop with `npx astro dev stop`).
+- GitHub CLI lives at `~/.local/bin/gh` (not on PATH).

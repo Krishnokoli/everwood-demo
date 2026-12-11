@@ -19,4 +19,4 @@ We are partnered with a mill that sends us high-quality products. Even still, we
 
 ## Images on this page
 
-- `public/images/reclaimed-plank-closeup-banner.jpg`
+- `src/assets/images/reclaimed-plank-closeup-banner.jpg`

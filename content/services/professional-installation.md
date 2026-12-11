@@ -25,4 +25,4 @@ This step will differ depending on what type of subfloor and flooring you choose
 
 ## Images on this page
 
-- `public/images/team-cutting-boards-attic.jpg`
+- `src/assets/images/team-cutting-boards-attic.jpg`

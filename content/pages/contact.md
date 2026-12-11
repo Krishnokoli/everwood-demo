@@ -17,4 +17,4 @@ Something went wrong while submitting the form. Please try again.
 
 ## Images on this page
 
-- `public/images/reclaimed-floor-live-edge-dining-overhead-small.jpg`
+- `src/assets/images/reclaimed-floor-live-edge-dining-overhead-small.jpg`

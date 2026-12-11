@@ -11,4 +11,4 @@ We construct the vents locally which means they are custom made to your specific
 
 ## Images on this page
 
-- `public/images/flush-vent-banner.jpg`
+- `src/assets/images/flush-vent-banner.jpg`

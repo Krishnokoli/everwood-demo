@@ -45,4 +45,4 @@ We offer premium quality water-based and oil finishes with environmentally frien
 
 ## Images on this page
 
-- `public/images/custom-finish-stain-sample-boards.jpg`
+- `src/assets/images/custom-finish-stain-sample-boards.jpg`

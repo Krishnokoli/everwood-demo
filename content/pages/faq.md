@@ -61,4 +61,4 @@ Have another question? Feel free to call us! 519-216-1578
 
 ## Images on this page
 
-- `public/images/everwood-team-banner.jpg`
+- `src/assets/images/everwood-team-banner.jpg`

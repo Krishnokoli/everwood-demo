@@ -31,4 +31,4 @@ Everwood Custom Contracting is the result of a lifetime love of wood, creating b
 
 ## Images on this page
 
-- `public/images/everwood-team-banner.jpg`
+- `src/assets/images/everwood-team-banner.jpg`

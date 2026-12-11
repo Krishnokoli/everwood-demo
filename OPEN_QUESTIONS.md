@@ -6,13 +6,13 @@ Every placeholder used on the site is listed here. Kept current at every checkpo
 
 | Placeholder | Where it will appear | What we need |
 |---|---|---|
-| `[Years in business: confirm with owner]` | Home proof strip, About | One number. The site says 10, 15 and 20+ years in different places (see C). |
-| `[Projects completed: confirm with owner]` | Home proof strip | Rough count, or permission to drop it |
-| `[Google rating: confirm with owner]` | Home proof strip | Rating and review count, or a link to the Google profile |
+| `[Years: confirm]` (Home proof strip), `[Years in business: confirm with owner]` (About) | Home proof strip, About | One number. The site says 10, 15 and 20+ years in different places (see C). |
+| `[Count: confirm]` | Home proof strip, labelled "Projects completed" | Rough count, or permission to drop it |
+| `[Rating: confirm]` | Home proof strip, labelled "Rating on Google" | Rating and review count, or a link to the Google profile |
 | `[Founded: year]` | About growth rings | Year Everwood Custom Contracting started |
 | `[Year: confirm]` on each growth ring | About growth rings | Rough years for: farm childhood, first wood shop summers, Red Seal, cabinetry years, flooring company years, Neil joining, first patterned floor, first Muskoka job |
-| `[Email: confirm with owner]` | Footer, Start a project confirmation | Public email address |
-| `[Response time: confirm with owner]` | Start a project confirmation | How soon they reply (for example, within two business days) |
+| `[Email: confirm with owner]` | Footer (live now), Start a project confirmation | Public email address |
+| `[Response time: confirm with owner]` | Home closing CTA (live now), Start a project confirmation | How soon they reply (for example, within two business days) |
 | `[Location: confirm]` | Every case study facts panel | Town for each project |
 | `[Species: confirm]` | Every case study facts panel | Wood species for each project |
 | `[Area: confirm]` | Every case study facts panel | Approximate square footage |
@@ -20,6 +20,7 @@ Every placeholder used on the site is listed here. Kept current at every checkpo
 | `[Before photo: request from owner]` | Every case study before/after slider | Any "before" photo. None exist on the current site. |
 | `[Starting price: confirm with owner]` | Start a project budget step | Whether to show budget bands, and which |
 | Stairs and vents FAQ placeholders | Staircases and Flush mount vents pages | 2 to 3 common questions each; the old site had none |
+| `[Sarah's project photo: confirm with owner]` | Home testimonial photo caption | Which photo shows Sarah's stair remodel |
 
 ## B. Project groupings (all drafts)
 

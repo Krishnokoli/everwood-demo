@@ -16,5 +16,5 @@ Text that appears on every page of the current site (header, nav, footer).
 
 ## Images
 
-- `public/images/everwood-logo.gif` (header logo, 256 px, low resolution)
-- `public/images/everwood-logo-white.png` (footer wordmark, white on transparent)
+- `src/assets/images/everwood-logo.gif` (header logo, 256 px, low resolution)
+- `src/assets/images/everwood-logo-white.png` (footer wordmark, white on transparent)

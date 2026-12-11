@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { img } from '../lib/images';
+import { url } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'work'>;
+  ratio?: 'portrait' | 'landscape';
+  sizes?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+const { project, ratio = 'landscape', sizes = '(min-width: 1024px) 50vw, 100vw', headingLevel = 'h3' } = Astro.props;
+const { title, summary, cover, coverAlt, draft } = project.data;
+const Heading = headingLevel;
+---
+<a href={url(`work/${project.id}/`)} class="group block">
+  <div class:list={['img-zoom bg-paper-deep', ratio === 'portrait' ? 'aspect-[4/5]' : 'aspect-[3/2]']}>
+    <Picture
+      src={img(cover)}
+      alt={coverAlt}
+      widths={[480, 800, 1200, 1600]}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      class="h-full w-full object-cover"
+    />
+  </div>
+  <div class="mt-5 flex items-start justify-between gap-4">
+    <div>
+      <Heading class="t-h3">{title}</Heading>
+      <p class="mt-2 max-w-md text-walnut-soft">{summary}</p>
+    </div>
+    {draft && <span class="draft-tag mt-1 shrink-0 text-brass-ink">Draft grouping</span>}
+  </div>
+</a>

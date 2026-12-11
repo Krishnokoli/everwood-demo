@@ -1,0 +1,16 @@
+---
+import { site, startPath } from '../lib/site';
+import { url } from '../lib/url';
+---
+<!-- Slim persistent bar on small screens: call or start a project. -->
+<div class="on-dark fixed inset-x-0 bottom-0 z-30 border-t border-paper/10 bg-walnut text-paper lg:hidden">
+  <div class="grid grid-cols-2" style="padding-bottom: env(safe-area-inset-bottom)">
+    <a href={site.phoneHref} class="flex h-14 items-center justify-center gap-2 text-[0.9375rem] font-semibold">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+      Call
+    </a>
+    <a href={url(startPath)} class="flex h-14 items-center justify-center bg-brass text-[0.9375rem] font-semibold text-walnut">
+      Start a project
+    </a>
+  </div>
+</div>

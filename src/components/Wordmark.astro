@@ -1,0 +1,8 @@
+---
+interface Props { tone?: 'dark' | 'light' }
+const { tone = 'dark' } = Astro.props;
+---
+<span class:list={['inline-flex flex-col leading-none', tone === 'light' ? 'text-paper' : 'text-walnut']}>
+  <span class="font-serif text-[1.625rem] font-[420] tracking-[-0.01em]">Everwood</span>
+  <span class="t-eyebrow mt-1 !text-[0.625rem] !tracking-[0.22em] opacity-80">Custom Contracting</span>
+</span>

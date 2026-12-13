@@ -12,7 +12,6 @@ Every placeholder used on the site is listed here. Kept current at every checkpo
 | `[Founded: year]` | About growth rings | Year Everwood Custom Contracting started |
 | `[Year: confirm]` on each growth ring | About growth rings | Rough years for: farm childhood, first wood shop summers, Red Seal, cabinetry years, flooring company years, Neil joining, first patterned floor, first Muskoka job |
 | `[Email: confirm with owner]` | Footer (live now), Start a project confirmation | Public email address |
-| `[Response time: confirm with owner]` | Home closing CTA (live now), Start a project confirmation | How soon they reply (for example, within two business days) |
 | `[Location: confirm]` | Every case study facts panel | Town for each project |
 | `[Species: confirm]` | Every case study facts panel | Wood species for each project |
 | `[Area: confirm]` | Every case study facts panel | Approximate square footage |
@@ -21,6 +20,8 @@ Every placeholder used on the site is listed here. Kept current at every checkpo
 | `[Starting price: confirm with owner]` | Start a project budget step | Whether to show budget bands, and which |
 | Stairs and vents FAQ placeholders | Staircases and Flush mount vents pages | 2 to 3 common questions each; the old site had none |
 | `[Sarah's project photo: confirm with owner]` | Home testimonial photo caption | Which photo shows Sarah's stair remodel |
+| `[Photo pairing: confirm with owner]` | Home testimonial carousel (round 1 option) | Which photo, if any, shows Tyler Harrison's and Melissa and Chris's projects |
+| Map pins (no visible placeholder) | Home "Where we work" map, headed "Some of the places we've worked." | Confirm each pinned town is a place Everwood has done a job: Grand Valley, Orangeville, Erin, Fergus, Guelph, Brampton, Toronto (added at the designer's request), Port Carling, Muskoka (pinned at Bracebridge), Parry Sound |
 
 ## B. Project groupings (all drafts)
 
@@ -47,3 +48,9 @@ See `CONTENT_INVENTORY.md` section 5 and `docs/review/`.
 - Pattern Studio sits on the Patterned flooring service page, linked from Home.
 - Testimonial avatar illustrations from the current site are dropped. Testimonials show the related project photo instead.
 - Brass `#A8834A` fails contrast for small text on the off-white background (3.1:1). Small brass text uses a darker shade `#7A5A2B` (5.6:1). See `DESIGN_TOKENS.md`.
+
+## E. Answered
+
+| Question | Answer | Source | Used in |
+|---|---|---|---|
+| Response time | Within 24 hours. Conditions apply. | Confirmed by the user (designer), 2026-12-11 | Home closing CTA, note confirmation |

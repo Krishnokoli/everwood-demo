@@ -1362,7 +1362,7 @@ html[data-tl="b"] .fibo .tile .bt{margin-top:auto}
 
   <section class="section" id="services" data-nav="services" style="padding-top:0">
     <div class="wrap">
-      <div class="head"><div><p class="eyebrow">Services</p><h2 class="h2">What we make.</h2></div><a class="link" href="#">All services</a></div>
+      <div class="head"><div><p class="eyebrow">Services</p><h2 class="h2">What we make.</h2></div></div>
       <div class="services">
         <div><span class="ph"><img src={I["reclaimed-herringbone-flush-vent.jpg"]} alt=""></span><h3 class="h3">Patterned flooring</h3><p>Herringbone, chevron, Versailles and borders, laid out so every focal point lands on centre.</p></div>
         <div><span class="ph"><img src={I["dark-stair-treads-white-balusters.jpg"]} alt=""></span><h3 class="h3">Staircases and recaps</h3><p>New stairs built and finished in our shop, or worn ones recapped to match your floors.</p></div>
@@ -2394,7 +2394,7 @@ html[data-ft="b"] .ftr>.fa,html[data-ft="b"] .ftr>.fc,html[data-ft="c"] .ftr>.fa
 @media (max-width:860px){.fibo .tile .gr .gw,.fibo .tile .gr .pw{filter:blur(1.1px)}}
 </style>
 
-<style is:global>/* Round 26b: project parallax driven by the browser's own scroll timeline, so it moves in lockstep with the swipe (no shake) */
+<style is:inline>/* Round 26b: project parallax driven by the browser's own scroll timeline, so it moves in lockstep with the swipe (no shake) */
 @supports (animation-timeline: view()){
 @media (max-width:860px) and (prefers-reduced-motion:no-preference){
   html[data-m="a"] .works{view-timeline:--strip block}
@@ -2416,7 +2416,7 @@ html[data-ft="b"] .ftr>.fa,html[data-ft="b"] .ftr>.fc,html[data-ft="c"] .ftr>.fa
 }
 </style>
 
-<style is:global>/* Round 26c: hero parallax driven by the page scroll timeline (no shake) */
+<style is:inline>/* Round 26c: hero parallax driven by the page scroll timeline (no shake) */
 @supports (animation-timeline: scroll()){
 @media (max-width:860px) and (prefers-reduced-motion:no-preference){
   .hero > img:not(.hero-logo){animation:heroImg linear both;animation-timeline:scroll(root block);animation-range:0 100vh}

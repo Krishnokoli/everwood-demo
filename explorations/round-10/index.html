@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Everwood · Round 10 · Where we work</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/fraunces/opsz.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/fraunces/opsz-italic.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/manrope/index.css">
+<style>
+:root{
+  --paper:#F5F1EA; --paper-deep:#EDE6DA; --walnut:#2B1E16; --walnut-soft:#5E4F44;
+  --brass:#A8834A; --brass-ink:#7A5A2B; --line:#D8CFC2; --paper-muted:#C9AE80;
+  --serif:'Fraunces Variable',Georgia,serif; --sans:'Manrope Variable',system-ui,sans-serif;
+  --ease:cubic-bezier(0.65,0,0.35,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--walnut);font:400 1rem/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.eyebrow{font:700 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass-ink);margin:0}
+.h1{font:400 clamp(2.4rem,5.4vw,4.6rem)/1.02 var(--serif);letter-spacing:-.025em;margin:0}
+.h2{font:400 clamp(1.9rem,3.6vw,3rem)/1.06 var(--serif);letter-spacing:-.02em;margin:0}
+.h3{font:500 1.3rem/1.2 var(--serif);margin:0}
+.muted{color:var(--walnut-soft)}
+.section{padding:clamp(80px,10vw,144px) 0}
+.btn{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.3em;border-radius:0;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--walnut);color:var(--paper)}
+.btn-brass{background:var(--brass);color:var(--walnut)}
+
+/* ================= Frosted glass rail: fixed width, three ways to show the label ================= */
+body{--gut:max(48px, calc(230px - max(0px, (100vw - 1280px) / 2)))}
+.wrap{padding-left:var(--gut)}
+.proof{padding-left:230px}
+.hero .hero-logo{position:absolute;z-index:2;inset:auto;top:34px;left:var(--gut);width:210px;height:auto;object-fit:contain}
+.gnav{--ink:var(--walnut);--ink-soft:var(--walnut-soft);
+  position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:50;width:64px;
+  display:flex;flex-direction:column;border:0;border-radius:0;
+  transition:width .6s var(--ease)}
+.gnav .glass{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.42),rgba(245,241,234,.2) 60%,rgba(237,230,218,.3));
+  backdrop-filter:blur(16px) saturate(150%) brightness(1.04);-webkit-backdrop-filter:blur(16px) saturate(150%) brightness(1.04);
+  box-shadow:0 24px 48px -28px rgba(43,30,22,.45);transition:background .6s var(--ease)}
+.gnav .glass::before,.nav-a .gnav .lbl::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gnav.on-dark{--ink:var(--paper);--ink-soft:#d9cfc0}
+.gnav.on-dark .glass{background:linear-gradient(140deg,rgba(43,30,22,.4),rgba(43,30,22,.22))}
+.gnav a{color:var(--ink);text-decoration:none;transition:color .5s var(--ease),background .4s var(--ease)}
+.gnav .row{display:flex;align-items:center;justify-content:center;padding:15px 0;position:relative}
+.gnav .row svg{width:22px;height:22px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:square;stroke-linejoin:miter}
+.gnav .brand img{width:22px}
+.gnav .brand .mp{display:none}.gnav.on-dark .brand .mw{display:none}.gnav.on-dark .brand .mp{display:block}
+.gnav nav .row:hover{background:rgba(255,255,255,.22)}
+.gnav.on-dark nav .row:hover{background:rgba(245,241,234,.08)}
+.gnav .start{background:var(--walnut);color:var(--paper)!important}
+.gnav.on-dark .start{background:var(--brass);color:var(--walnut)!important}
+.gnav .short{display:none}
+.gnav .lbl sup{font:500 .62rem var(--sans);color:var(--brass);margin-left:3px;vertical-align:super}
+/* shared: label sits outside the box (A, B) */
+.gnav .lbl{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-8px,-50%);opacity:0;white-space:nowrap;pointer-events:none;color:var(--walnut);
+  font:400 calc(1.05rem + .45rem * var(--f,0))/1 var(--serif);letter-spacing:-.01em;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.gnav .row.show .lbl{opacity:1;transform:translate(0,-50%)}
+.gnav .start .lbl,.gnav .brand .lbl{font:700 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+/* A · Glass tag: the name gets its own small frosted tag beside the icon */
+.nav-a .gnav .lbl{padding:.55em .85em;isolation:isolate;
+  background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(245,241,234,.35));backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:0 14px 30px -18px rgba(43,30,22,.45)}
+.nav-a .gnav .lbl::before{z-index:-1}
+/* B · Plain type: the name is just type on the page, led by a short brass rule */
+.nav-b .gnav .lbl{left:calc(100% + 30px)}
+.nav-b .gnav .lbl::after{content:"";position:absolute;left:-22px;top:50%;width:14px;height:1.5px;background:var(--brass)}
+.nav-b .gnav .lbl.light{color:var(--paper)}
+/* C · Caption: the box is a little wider and never changes; the name appears under the icon */
+.nav-c .gnav{width:88px}
+.nav-c .gnav .row{flex-direction:column;gap:0;padding:14px 0}
+.nav-c .gnav .lbl{position:static;transform:none;max-height:0;overflow:hidden;margin-top:0;color:var(--ink);
+  font:700 .6rem/1.2 var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;transition:max-height .6s var(--ease),margin .6s var(--ease),opacity .5s var(--ease)}
+.nav-c .gnav .lbl sup{display:none}
+.nav-c .gnav .row.show .lbl{max-height:20px;margin-top:8px;transform:none}
+.nav-c .gnav .start .lbl{white-space:normal;text-align:center;width:70px}
+@media (max-width:860px){
+  .wrap,.proof{padding-left:20px;padding-right:20px}
+  .hero .hero-logo{left:20px;width:170px;top:22px}
+  .gnav,.nav-c .gnav{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;flex-direction:row}
+  .gnav .brand{display:none}
+  .gnav nav{display:flex;flex:1}
+  .gnav .row,.nav-c .gnav .row{flex:1;flex-direction:column;justify-content:center;gap:5px;padding:10px 2px;min-width:0}
+  .gnav .lbl,.nav-a .gnav .lbl,.nav-b .gnav .lbl,.nav-c .gnav .lbl{position:static;transform:none;opacity:1;max-height:none;margin:0;padding:0;background:none;backdrop-filter:none;box-shadow:none;color:var(--ink);font:600 .6rem/1 var(--sans)!important;letter-spacing:0;text-transform:none}
+  .nav-b .gnav .lbl::after,.nav-a .gnav .lbl::before{display:none}
+  .gnav .lbl sup{display:none}
+  .gnav .start,.nav-a .gnav .start,.nav-b .gnav .start,.nav-c .gnav .start{flex:0 0 60px;padding:10px 4px}
+  .gnav .start .lbl{color:inherit!important;font-weight:700!important}
+  .gnav nav .lbl{font-size:.56rem!important}
+  .gnav .long{display:none}.gnav .short{display:inline}
+  footer{padding-bottom:110px}
+}
+
+/* ================= Prototype switcher (not part of the design) ================= */
+.switch{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--walnut);color:var(--paper);padding:12px 14px;font-size:.8rem;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.switch p{margin:0 0 8px;color:#e6ddd0}
+.switch .seg{display:flex;gap:3px;background:rgba(245,241,234,.1);padding:3px}
+.switch button{background:none;border:0;padding:.55em .8em;color:var(--paper);font-weight:700;font-size:.78rem}
+.switch button[aria-pressed=true]{background:var(--brass);color:var(--walnut)}
+@media (max-width:860px){.switch{bottom:76px;right:8px;left:8px}.switch .seg{flex-wrap:wrap}}
+
+/* ================= Page mock (same architecture as before) ================= */
+.hero{position:relative;height:100vh;min-height:620px;color:var(--paper);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(43,30,22,.55),rgba(43,30,22,0) 260px),linear-gradient(to top,rgba(43,30,22,.85),rgba(43,30,22,0) 60%),linear-gradient(to right,rgba(43,30,22,.5),transparent 55%)}
+.hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(48px,8vw,96px)}
+.hero .eyebrow{color:var(--paper-muted)}
+.hero .h1{max-width:15ch;margin-top:18px}
+.hero .actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .btn-line{border:1px solid rgba(245,241,234,.6);color:var(--paper)}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);padding-top:34px;padding-bottom:34px}
+.proof>div{display:grid!important;grid-template-columns:28px 1fr;gap:16px;align-items:start;border:0!important;padding:4px clamp(16px,2.4vw,32px)!important}
+.proof>div+div{border-left:1px solid var(--line)!important}
+.proof>div:first-child{padding-left:0!important}
+.proof svg{width:28px;height:28px;fill:none;stroke:var(--brass-ink);stroke-width:1.3;stroke-linecap:square;stroke-linejoin:miter;margin-top:2px}
+.proof p{margin:0}
+.proof div{padding:30px clamp(16px,3vw,40px);border-left:1px solid var(--line)}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font:400 1.6rem/1.1 var(--serif)}
+.proof span{font-size:.85rem;color:var(--walnut-soft)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.head .h2{margin-top:14px;max-width:20ch}
+.link{font-weight:700;color:var(--brass-ink);text-decoration:none}
+.link::after{content:" \2192"}
+.draft{font:700 .6rem var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;padding:.25em .5em;border-radius:2px;color:var(--walnut-soft)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.services .ph{display:block;overflow:hidden;aspect-ratio:4/3;margin-bottom:16px;background:var(--paper-deep)}
+.services img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.services>div{cursor:pointer}
+.services>div:hover img{transform:scale(1.03)}
+.services p{margin:6px 0 0;font-size:.92rem;color:var(--walnut-soft)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;list-style:none;padding:0;margin:0}
+.steps li{padding:0 24px}.steps li:first-child{padding-left:0}.steps li+li{border-left:1px solid var(--line)}
+.steps .n{font:400 2.6rem/1 var(--serif);color:var(--brass)}
+.steps h3{margin-top:18px}
+.steps p{font-size:.92rem;color:var(--walnut-soft);margin:8px 0 0}
+.tst{display:grid;grid-template-columns:5fr 7fr;background:var(--paper-deep)}
+.tst img{width:100%;height:100%;object-fit:cover;min-height:520px}
+.tst .q{padding:clamp(40px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
+.tst .mark{font:400 10rem/.6 var(--serif);color:var(--brass);height:.5em}
+.tst blockquote{margin:24px 0 0;font:italic 350 clamp(1.5rem,2.4vw,2rem)/1.35 var(--serif);max-width:30ch}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.about img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.notes img{aspect-ratio:1;object-fit:cover;width:100%;margin-bottom:14px}
+.cta{text-align:center}
+.cta .h2{margin:16px auto 28px;max-width:18ch}
+footer{background:#21170f;color:#cfc4b4;padding:40px 0 120px;font-size:.88rem}
+
+
+
+/* ================= Selected work layouts ================= */
+.works{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px;row-gap:28px}
+.works .card{display:block;text-decoration:none;color:inherit}
+.works .ph{overflow:hidden;background:var(--paper-deep)}
+.works .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.works .card:hover .ph img{transform:scale(1.03)}
+.works .cap{margin-top:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.works .cap p{margin:8px 0 0;color:var(--walnut-soft);max-width:44ch;font-size:.95rem}
+.works .draft{margin-top:4px;flex:none}
+/* A · First version: 7/5 then 5/7, landscape 3:2 beside portrait 4:5, cards interlock so there are no empty gaps */
+.wl-a{row-gap:36px;align-items:start}
+.wl-a .c1{grid-column:1/8;grid-row:1}.wl-a .c1 .ph{aspect-ratio:3/2}
+.wl-a .c2{grid-column:8/13;grid-row:1/3;margin-top:56px}.wl-a .c2 .ph{aspect-ratio:4/5}
+.wl-a .c3{grid-column:1/6;grid-row:2/4}.wl-a .c3 .ph{aspect-ratio:4/5}
+.wl-a .c4{grid-column:6/13;grid-row:3;margin-top:24px}.wl-a .c4 .ph{aspect-ratio:3/2}
+/* B · One lead project full width, three below */
+.wl-b .c1{grid-column:1/-1}.wl-b .c1 .ph{aspect-ratio:21/9}
+.wl-b .c1 .cap h3{font-size:1.6rem}
+.wl-b .c2,.wl-b .c3,.wl-b .c4{grid-column:span 4}.wl-b .c2 .ph,.wl-b .c3 .ph,.wl-b .c4 .ph{aspect-ratio:4/5}
+.wl-b{row-gap:64px}
+/* C · Even two by two, quiet and catalogue-like */
+.wl-c .card{grid-column:span 6}.wl-c .ph{aspect-ratio:5/4}
+.wl-c{row-gap:64px}
+@media (max-width:860px){ .works .card{grid-column:1/-1!important;grid-row:auto!important;margin-top:0!important}.works{row-gap:48px} }
+
+/* ================= Closing form options ================= */
+.opt-head{padding:72px 0 0}
+.opt-head .tag{display:inline-block;font:700 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--walnut);color:var(--paper);padding:.4em .7em}
+.opt-head .tag.rec{background:var(--brass);color:var(--walnut)}
+.opt-head h3{display:inline;margin-left:12px;font:500 1.2rem var(--serif)}
+.opt-head p{margin:10px 0 0;max-width:62ch;color:var(--walnut-soft);font-size:.92rem}
+.formbox{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 0}
+.sentence{font:300 clamp(1.6rem,3vw,2.5rem)/1.7 var(--serif);letter-spacing:-.01em;margin:0;max-width:26ch}
+.sentence.wide{max-width:34ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sentence select,.sentence input[type=text]{font:inherit;font-style:italic;color:var(--brass-ink);background:transparent;border:0;border-bottom:2px solid var(--brass);padding:0 .15em;appearance:none;-webkit-appearance:none;border-radius:0}
+.sentence select{cursor:pointer;padding-right:.8em;background-image:linear-gradient(45deg,transparent 50%,var(--brass) 50%),linear-gradient(135deg,var(--brass) 50%,transparent 50%);background-position:right .25em top 55%,right 0 top 55%;background-size:.28em .28em;background-repeat:no-repeat}
+.sentence input[type=text]{width:8ch}.sentence input.w{width:12ch}
+.sentence input::placeholder{color:rgba(122,90,43,.45)}
+.sentence b.live{font-weight:400;font-style:italic;color:var(--brass-ink);border-bottom:2px solid var(--brass);padding:0 .15em}
+.send{margin-top:36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.fine{font-size:.88rem;color:var(--walnut-soft)}
+/* tape measure */
+.tape{--p:.18;--h:46px;position:relative;display:block;height:var(--h);width:100%;touch-action:none}
+.tape .blade{position:absolute;left:0;top:18%;height:64%;width:calc(var(--p) * (100% - var(--h)) + 8px);background:#E2C35A;overflow:hidden;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.tape .blade::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,var(--walnut) 0 1px,transparent 1px 8px) top/100% 30% no-repeat,
+  repeating-linear-gradient(90deg,var(--walnut) 0 1.5px,transparent 1.5px 40px) top/100% 55% no-repeat;opacity:.75}
+.tape .case{position:absolute;top:0;left:calc(var(--p) * (100% - var(--h)));width:var(--h);height:100%;background:var(--walnut);border-radius:6px;display:grid;place-items:center;pointer-events:none;box-shadow:0 8px 16px -8px rgba(43,30,22,.6)}
+.tape .case::after{content:"";width:38%;height:38%;border-radius:50%;border:3px solid var(--brass)}
+.tape input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.tape:has(input:focus-visible){outline:2px solid var(--brass);outline-offset:4px}
+.tape.inline{--h:34px;display:inline-block;width:6.2em;vertical-align:-.08em;margin:0 .2em}
+.readout{font:400 2.6rem/1 var(--serif);margin-top:16px}
+.readout small{display:block;font:400 .95rem var(--sans);color:var(--walnut-soft);margin-top:10px}
+.scale{display:flex;justify-content:space-between;font:500 .72rem var(--sans);color:var(--walnut-soft);margin-top:10px;letter-spacing:.06em}
+/* option 2 split */
+.split{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:stretch}
+.split .pic{position:relative;min-height:440px;background:url('../../src/assets/images/reclaimed-plank-closeup-banner.jpg') center/cover}
+.split .pic p{position:absolute;left:24px;right:24px;bottom:22px;margin:0;color:var(--paper);font:italic 400 1.35rem/1.3 var(--serif);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.split .pic::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(43,30,22,.75))}
+.split .pic p{z-index:1}
+.step{font:700 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink);margin:40px 0 14px}
+.contact-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.contact-row input{flex:1;min-width:200px;font:400 1rem var(--sans);padding:.85em 1em;border:1px solid var(--line);background:#fffaf2;border-radius:0}
+/* option 3 big tape */
+.bigtape .tape{--h:72px}
+@media (max-width:860px){
+  .split{grid-template-columns:1fr}.split .pic{min-height:240px}
+  .tape.inline{width:5em}
+  .formbox{padding:40px 0}
+}
+
+/* ================= Notebook page that gets mailed ================= */
+.mail-head{text-align:center;margin-bottom:48px}.mail-head .h2{margin-top:14px}
+.stage{position:relative;max-width:880px;margin:0 auto;min-height:640px;perspective:1600px}
+.sheet{--rule:3.3rem;position:relative;z-index:2;background-color:#FCF8F0;padding:56px 56px 40px 112px;
+  background-image:
+    linear-gradient(90deg,transparent 84px,rgba(168,131,74,.55) 84px,rgba(168,131,74,.55) 85.5px,transparent 85.5px),
+    repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--rule) - 1px),rgba(122,90,43,.16) calc(var(--rule) - 1px),rgba(122,90,43,.16) var(--rule));
+  background-position:0 0,0 98px;
+  box-shadow:0 1px 0 rgba(43,30,22,.04),0 30px 60px -36px rgba(43,30,22,.55);transform:rotate(-.6deg);transform-origin:50% 0;
+  transition:transform .9s var(--ease),opacity .5s var(--ease),filter .9s var(--ease)}
+/* torn perforations along the top */
+.sheet::before{content:"";position:absolute;left:0;right:0;top:-7px;height:14px;
+  background:radial-gradient(circle at 9px 7px,var(--paper) 4.5px,transparent 5px) repeat-x;background-size:22px 14px}
+/* paper grain */
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;height:42px}
+.sheet-top .date{font:italic 400 1.05rem var(--serif);color:var(--walnut-soft)}
+.sheet-logo{width:150px;opacity:.85}
+.note{font:300 clamp(1.35rem,2.3vw,1.9rem)/var(--rule) var(--serif);margin:0;letter-spacing:-.005em}
+.note select,.note input[type=text],.sign input{font:inherit;font-style:italic;color:var(--brass-ink);background:transparent;border:0;border-bottom:2px solid var(--brass);padding:0 .15em;appearance:none;-webkit-appearance:none;border-radius:0;line-height:1.2}
+.note select{cursor:pointer;padding-right:.8em;background-image:linear-gradient(45deg,transparent 50%,var(--brass) 50%),linear-gradient(135deg,var(--brass) 50%,transparent 50%);background-position:right .25em top 55%,right 0 top 55%;background-size:.28em .28em;background-repeat:no-repeat}
+.note input[type=text]{width:7.5ch}.note input.w{width:14ch}
+.note input::placeholder,.sign input::placeholder{color:rgba(122,90,43,.45)}
+.note b.live{font-weight:400;font-style:italic;color:var(--brass-ink)}
+.note .tape.inline{--h:30px;width:5.6em}
+.sign{font:300 clamp(1.35rem,2.3vw,1.9rem)/var(--rule) var(--serif);margin:0}
+.sign input{width:10ch}
+.sheet-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+/* envelope */
+.env{--w:460px;--hgt:270px;position:absolute;left:50%;top:300px;width:var(--w);height:var(--hgt);margin-left:calc(var(--w) / -2);opacity:0;pointer-events:none;transition:opacity .5s var(--ease),transform 1.1s var(--ease)}
+.env > *{position:absolute}
+.env-back{inset:0;background:#E6DAC4;z-index:1}
+.env-front{inset:0;z-index:3;background:#EFE5D2;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -1px 0 rgba(43,30,22,.06)}
+.env-front::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(43,30,22,.08) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(43,30,22,.08) 50%,transparent 50.4%)}
+.env-flap{left:0;right:0;top:0;height:60%;z-index:1;background:#E1D3BA;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(180deg);transition:transform .7s var(--ease)}
+.addr{position:absolute;left:30%;top:62%;font:italic 400 1rem/1.45 var(--serif);color:var(--walnut)}
+.stamp{top:16px;right:16px;z-index:5;width:66px;height:78px;background:#FCF8F0;border:2px dashed var(--brass);display:grid;place-items:center;align-content:center;gap:6px;opacity:0;transform:scale(1.6) rotate(8deg);transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+.stamp img{width:26px}.stamp span{font:700 .5rem var(--sans);letter-spacing:.16em;color:var(--brass-ink)}
+.postmark{top:6px;right:84px;z-index:6;width:120px;height:120px;overflow:visible;opacity:0;transform:rotate(-12deg) scale(1.3);transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.postmark circle,.postmark path{fill:none;stroke:rgba(122,90,43,.75);stroke-width:2}
+.postmark text{font:700 10px var(--sans);letter-spacing:.18em;fill:rgba(122,90,43,.85)}
+.postmark .pmd{font-size:11px;letter-spacing:.08em}
+.sent{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;z-index:8}
+.sent[hidden]{display:none}
+.btn-line-dark{margin-top:26px;border:1px solid var(--walnut)!important;background:none;color:var(--walnut)}
+.ph-q{border:1px dashed var(--brass);padding:0 .35em;color:var(--brass-ink)}
+/* animation states, set by JS */
+.stage.s-show .env{opacity:1}
+.stage.s-close .env-flap{z-index:4;transform:rotateX(0)}
+.stage.s-stamp .stamp{opacity:1;transform:none}
+.stage.s-stamp .postmark{opacity:1;transform:rotate(-12deg)}
+.stage.s-away .env{transform:translateX(120vw) rotate(8deg)}
+@media (max-width:860px){
+  .sheet{padding:40px 20px 28px 52px;background-image:linear-gradient(90deg,transparent 38px,rgba(168,131,74,.55) 38px,rgba(168,131,74,.55) 39.5px,transparent 39.5px),repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--rule) - 1px),rgba(122,90,43,.16) calc(var(--rule) - 1px),rgba(122,90,43,.16) var(--rule));--rule:2.6rem;transform:none}
+  .sheet-logo{width:110px}
+  .note,.sign{font-size:1.25rem}
+  .env{--w:300px;--hgt:180px;top:290px}
+  .addr{font-size:.75rem;left:24%}
+  .stamp{width:48px;height:56px}.postmark{width:84px;height:84px;right:40px}
+}
+
+/* heading swap */
+.mail-head{display:grid}
+.mail-head>div{grid-area:1/1;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.mh-sent{opacity:0;transform:translateY(10px);pointer-events:none}
+.mail-head.is-sent .mh-write{opacity:0;transform:translateY(-10px)}
+.mail-head.is-sent .mh-sent{opacity:1;transform:none}
+/* confirmation: winged note */
+.sent{place-content:start center!important;padding-top:10px;gap:0}
+.flyer{width:min(340px,80vw);height:auto;overflow:visible;margin-bottom:22px}
+.flyer .trail{fill:none;stroke:var(--brass);stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:square}
+.flyer .note-body rect{fill:#FCF8F0;stroke:var(--walnut);stroke-width:1.6}
+.flyer .note-body .fold{fill:none;stroke:var(--walnut);stroke-width:1.4}
+.flyer .note-body .diamond{fill:var(--walnut)}
+.flyer .wing path:first-child{fill:#FCF8F0;stroke:var(--brass-ink);stroke-width:1.4;stroke-linejoin:round}
+.flyer .wing .vein{fill:none;stroke:var(--brass);stroke-width:1}
+.flyer .wl{transform-origin:150px 90px;animation:flapL 1.1s ease-in-out infinite}
+.flyer .wr{transform-origin:246px 90px;animation:flapR 1.1s ease-in-out infinite}
+.flyer .bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes flapL{0%,100%{transform:rotate(0) scaleY(1)}50%{transform:rotate(14deg) scaleY(.7)}}
+@keyframes flapR{0%,100%{transform:rotate(0) scaleY(1)}50%{transform:rotate(-14deg) scaleY(.7)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sent .fine{margin:0 0 22px}
+/* A · tri-fold layer */
+.fold{position:absolute;z-index:2;perspective:2200px;transform-style:preserve-3d;transform-origin:50% 50%}
+.fold .panel{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(0.65,0,0.35,1)}
+.fold .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fold .face.front>.sheet{position:absolute;inset:0;margin:0;transform:none!important;box-shadow:none;transition:none}
+.fold .face.back{background:#F3ECDF;transform:rotateX(180deg);box-shadow:inset 0 0 40px rgba(43,30,22,.08)}
+.fold .p-top{transform-origin:50% 33.333%}
+.fold .p-bot{transform-origin:50% 66.666%}
+.fold .p-top .face.back{transform-origin:50% 16.666%}
+.fold .p-bot .face.back{transform-origin:50% 83.333%}
+.fold .p-top .face{clip-path:inset(0 0 66.666% 0)}
+.fold .p-mid .face{clip-path:inset(33.333% 0 33.333% 0)}
+.fold .p-bot .face{clip-path:inset(66.666% 0 0 0)}
+.fold.f1 .p-bot{transform:rotateX(180deg)}
+.fold.f2 .p-top{transform:rotateX(-180deg)}
+.fold .p-mid .face.front::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:0 18px 30px -20px rgba(43,30,22,.5)}
+/* B · small folded letter */
+.mini-letter{position:absolute;z-index:2;width:396px;height:118px;left:50%;top:0;margin-left:-198px;background:#FCF8F0;opacity:0;pointer-events:none;
+  box-shadow:0 14px 26px -18px rgba(43,30,22,.55);background-image:linear-gradient(to bottom,transparent 38px,rgba(43,30,22,.12) 38px,rgba(43,30,22,.12) 39px,transparent 39px,transparent 78px,rgba(43,30,22,.12) 78px,rgba(43,30,22,.12) 79px,transparent 79px);
+  transition:transform .8s cubic-bezier(0.65,0,0.35,1),opacity .4s}
+.mini-letter i{position:absolute;left:34px;height:2px;background:rgba(122,90,43,.35)}
+.mini-letter i:nth-child(1){top:20px;width:200px}.mini-letter i:nth-child(2){top:60px;width:260px}.mini-letter i:nth-child(3){top:98px;width:150px}
+.mini-letter b{position:absolute;right:26px;top:16px;width:14px;height:14px;background:var(--walnut);transform:rotate(45deg)}
+/* C · big envelope: page slides into an envelope its own size */
+.stage.c-big .env{--w:min(920px,100%);--hgt:420px}
+.stage.c-big .addr{font-size:1.3rem}
+.stage.c-big .stamp{width:84px;height:100px}
+.stage.c-big .postmark{width:150px;height:150px;right:100px}
+.stage.s-shrink .env{transform:scale(.5)}
+.stage.s-shrink.s-away .env{transform:scale(.5) translateX(160vw) rotate(8deg)}
+@media (prefers-reduced-motion:reduce){.flyer .wl,.flyer .wr,.flyer .bob{animation:none}}
+@media (max-width:860px){.mini-letter{width:260px;height:80px;margin-left:-130px}.stage.c-big .env{--hgt:260px}}
+
+/* ================= Confirmation illustrations ================= */
+.confirm-art{width:min(360px,84vw);margin:0 auto 20px}
+.confirm-art .art{display:none;width:100%;height:auto;overflow:visible}
+.confirm-art[data-style=a] .art-a,.confirm-art[data-style=b] .art-b,.confirm-art[data-style=c] .art-c,.confirm-art[data-style=d] .art-d{display:block}
+.art .paper{fill:#FCF8F0;stroke:var(--walnut);stroke-width:1.6}
+.art .paper2{fill:#FCF8F0;stroke:var(--walnut);stroke-width:1.3}
+.art .ln{fill:none;stroke:var(--walnut);stroke-width:1.6;stroke-linejoin:miter}
+.art .ln.thin{stroke-width:1.1;stroke:var(--walnut-soft)}
+.art .stamp{fill:#F3E7CF;stroke:var(--brass-ink);stroke-width:1.4;stroke-dasharray:3 2.5}
+.art .ink{fill:var(--walnut)}
+.art .brassln{fill:none;stroke:var(--brass-ink);stroke-width:1.5;opacity:.85}
+.art .pmt{font:700 7px var(--sans);letter-spacing:.08em;fill:var(--brass-ink)}
+.art .sealring{fill:none;stroke:rgba(60,40,15,.45);stroke-width:1.5}
+.art .sealmark{fill:none;stroke:rgba(60,40,15,.55);stroke-width:1.6}
+.art .sealE{fill:none;stroke:rgba(60,40,15,.6);stroke-width:1.8;stroke-linecap:square}
+.art .post{fill:var(--walnut)}
+.art .flagpole{stroke:var(--walnut);stroke-width:3}
+.art .flagcloth{fill:var(--brass)}
+.art .boxt{font:700 9px var(--sans);letter-spacing:.3em;fill:var(--brass-ink)}
+.art .route{fill:none;stroke:var(--brass);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:square}
+.art .dotfrom{fill:var(--paper);stroke:var(--walnut);stroke-width:1.6}
+.art .dotto{fill:var(--walnut)}
+.art .rt{font:500 12px var(--sans);fill:var(--walnut-soft)}
+.art .rt.strong{font:500 15px var(--serif);fill:var(--walnut)}
+/* motion: each plays once when the confirmation appears */
+.sent:not([hidden]) .art-a .env-drop{animation:drop .9s var(--ease) both}
+.sent:not([hidden]) .art-a .pm{transform-box:fill-box;transform-origin:center;animation:thump .45s cubic-bezier(.2,1.5,.4,1) .8s both}
+.sent:not([hidden]) .art-b .seal{transform-box:fill-box;transform-origin:center;animation:press .7s cubic-bezier(.2,1.4,.4,1) .2s both}
+.sent:not([hidden]) .art-c .flag{transform-box:fill-box;transform-origin:0% 100%;animation:flagup .8s cubic-bezier(.2,1.4,.4,1) .4s both}
+.sent:not([hidden]) .art-c .peek{animation:slidein .9s var(--ease) both}
+@keyframes drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes thump{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:scale(1)}}
+@keyframes press{0%{opacity:0;transform:scale(1.35)}60%{opacity:1;transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes flagup{from{transform:rotate(90deg)}to{transform:rotate(0)}}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.confirm-art *{animation:none!important}}
+
+/* ================= Where we work ================= */
+.where.dark{background:var(--walnut);color:var(--paper)}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.mapwrap svg{width:100%;height:auto;display:block;max-height:86vh}
+.mapside{display:flex;flex-direction:column;gap:28px}
+.mapside .h2{margin-top:14px}
+.where.dark .mapside .eyebrow{color:var(--paper-muted)}
+.regions{list-style:none;padding:0;margin:0;display:grid}
+.regions button{width:100%;background:none;border:0;border-top:1px solid var(--line);padding:16px 0;text-align:left;display:grid;gap:3px;color:inherit}
+.regions li:last-child button{border-bottom:1px solid var(--line)}
+.where.dark .regions button{border-color:rgba(245,241,234,.18)}
+.regions .r{font:500 1.2rem var(--serif);transition:color .4s}
+.regions .tw{font-size:.88rem;opacity:.75}
+.regions button:hover .r,.regions button:focus-visible .r,.regions button.hot .r{color:var(--brass-ink)}
+.where.dark .regions button:hover .r,.where.dark .regions button.hot .r{color:var(--brass)}
+.mapnote{font-size:.85rem;color:var(--walnut-soft);margin:0}
+.where.dark .muted{color:#d9cfc0}
+.pin{transition:transform .5s var(--ease),opacity .4s;transform-box:fill-box;transform-origin:center}
+.pin.dim{opacity:.3}
+.pin.hot{transform:scale(1.35)}
+.pulse{animation:pulse 2.8s var(--ease) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}80%,100%{transform:scale(2.6);opacity:0}}
+@media (max-width:860px){.mapwrap{grid-template-columns:1fr}.mapwrap svg{max-height:none}}
+@media (max-width:860px){
+  .proof{grid-template-columns:1fr 1fr;row-gap:24px}.proof>div:nth-child(3){border-left:0!important;padding-left:0!important}
+  .work,.services,.about,.tst{grid-template-columns:1fr}.work .b{margin-top:0}
+  .steps{grid-template-columns:1fr;row-gap:28px}.steps li{padding:0}.steps li+li{border-left:0;border-top:1px solid var(--line);padding-top:28px}.notes{grid-template-columns:1fr 1fr}
+  .tst img{min-height:300px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body class="nav-c">
+
+<a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+
+<div class="gnav" id="gnav">
+  <span class="glass" aria-hidden="true"></span>
+  <a class="row brand" href="#top" aria-label="Everwood Custom Contracting, home"><img class="mw" src="assets/everwood-mark-walnut.png" alt=""><img class="mp" src="assets/everwood-mark-paper.png" alt=""><span class="lbl">Everwood</span></a>
+  <nav aria-label="Main">
+    <a class="row" href="#work" data-for="work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-5 8 5M4 14l8-5 8 5M4 19l8-5 8 5"/></svg><span class="lbl">Work</span></a>
+    <a class="row" href="#services" data-for="services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h5v12h12v5H4z"/><path d="M9 7h2M9 11h2M13 15v2M17 15v2"/></svg><span class="lbl">Services</span></a>
+    <a class="row" href="#process" data-for="process"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M3 20v-4h5v-4h5V8h5V4h3"/></svg><span class="lbl">Process</span></a>
+    <a class="row" href="#about" data-for="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg><span class="lbl">About</span></a>
+    <a class="row" href="#journal" data-for="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12v16H4zM8 8h5M8 12h5M19 4v13l-1.5 3-1.5-3"/></svg><span class="lbl">Journal</span></a>
+  </nav>
+  <a class="row start" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="lbl"><span class="long">Start a project</span><span class="short">Start</span></span></a>
+</div>
+
+
+<aside class="switch" aria-label="Prototype controls (not part of the design)">
+  <p>Nav option</p>
+  <div class="seg" role="group" aria-label="Nav label style">
+    <button type="button" data-nav="a" aria-pressed="false">A · Glass tag</button>
+    <button type="button" data-nav="b" aria-pressed="false">B · Plain type</button>
+    <button type="button" data-nav="c" aria-pressed="true">C · Caption (chosen)</button>
+  </div>
+  <p style="margin-top:10px">Selected work layout</p>
+  <div class="seg" role="group" aria-label="Selected work layout">
+    <button type="button" data-wl="a" aria-pressed="true">A · First version (chosen)</button>
+    <button type="button" data-wl="b" aria-pressed="false">B · Lead + three</button>
+    <button type="button" data-wl="c" aria-pressed="false">C · Even grid</button>
+  </div>
+  <p style="margin-top:10px">Folding the note</p>
+  <div class="seg" role="group" aria-label="How the note goes into the envelope">
+    <button type="button" data-mail="a" aria-pressed="true">A · Tri-fold (chosen)</button>
+    <button type="button" data-mail="b" aria-pressed="false">B · Swap</button>
+    <button type="button" data-mail="c" aria-pressed="false">C · Big envelope</button>
+  </div>
+  <p style="margin-top:10px">After it's sent</p>
+  <div class="seg" role="group" aria-label="Confirmation illustration">
+    <button type="button" data-art="a" aria-pressed="true">A · Envelope</button>
+    <button type="button" data-art="b" aria-pressed="false">B · Wax seal</button>
+    <button type="button" data-art="c" aria-pressed="false">C · Mailbox (chosen)</button>
+    <button type="button" data-art="d" aria-pressed="false">D · Route</button>
+  </div>
+  <p style="margin-top:10px">Services icon</p>
+  <div class="seg" role="group" aria-label="Services icon">
+    <button type="button" data-icon="a" aria-pressed="true">A · Square</button>
+    <button type="button" data-icon="b" aria-pressed="false">B · Handsaw</button>
+    <button type="button" data-icon="c" aria-pressed="false">C · Mallet (chosen)</button>
+  </div>
+  <p style="margin-top:10px">Map colours</p>
+  <div class="seg" role="group" aria-label="Map colours">
+    <button type="button" data-map="light" aria-pressed="true">Paper</button>
+    <button type="button" data-map="dark" aria-pressed="false">Walnut</button>
+  </div>
+  <div class="seg" style="margin-top:6px"><button type="button" id="jumpSent">Jump to the sent screen</button></div>
+</aside>
+<main id="main">
+  <section class="hero" id="top" data-tone="dark">
+    <img class="hero-logo" src="assets/everwood-logo-paper.png" alt="Everwood Custom Contracting">
+    <img src="../../src/assets/images/walnut-floating-steps-flush-vent.jpg" alt="Two thick walnut block steps rising from a pale hardwood floor, with a flush vent at their base.">
+    <div class="wrap">
+      <p class="eyebrow">Grand Valley, Ontario · Family run</p>
+      <h1 class="h1">Floors and stairs, made by hand to outlast the house.</h1>
+      <div class="actions"><a class="btn btn-brass" href="#start">Start a project</a><a class="btn btn-line" href="#work">See the work</a></div>
+    </div>
+  </section>
+
+  <div class="proof wrap" style="max-width:none">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><path d="M12 7.5l2.5 2.5-2.5 2.5-2.5-2.5z"/></svg><p><b>Grand Valley</b><span>Based in Dufferin County</span></p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.6 2.9-.2 1.2 2.6 2.6 1.2-.2 2.9 1.6 2.4-1.6 2.4.2 2.9-2.6 1.2-1.2 2.6-2.9-.2L12 21.5l-2.4-1.6-2.9.2-1.2-2.6-2.6-1.2.2-2.9L1.5 12l1.6-2.4-.2-2.9 2.6-1.2 1.2-2.6 2.9.2z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Red Seal</b><span>Certified in finish carpentry</span></p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12z"/><path d="M8 21v-6h8v6M8 18h8"/></svg><p><b>Own shop</b><span>Stairs and vents built in&#8209;house</span></p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M3 13h18M3 9h18"/><path d="M3 20h18"/></svg><p><b>Three coats</b><span>Of finish on every floor</span></p></div>
+  </div>
+
+  <section class="section" id="work" data-nav="work">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Selected work</p><h2 class="h2">Every floor is laid out for the room it lives in.</h2></div><a class="link" href="#">All projects</a></div>
+      <div class="works wl-a" id="works">
+        <a class="card c1" href="#"><div class="ph"><img src="../../src/assets/images/forest-house-living-room-fireplace.jpg" alt="" loading="lazy"></div><div class="cap"><div><h3 class="h3">The Forest House</h3><p>Wide, knotted planks run through a house that is mostly windows onto the trees.</p></div><span class="draft">Draft grouping</span></div></a>
+        <a class="card c2" href="#"><div class="ph"><img src="../../src/assets/images/walnut-steps-flush-vent.jpg" alt="" loading="lazy"></div><div class="cap"><div><h3 class="h3">Walnut Steps</h3><p>Solid walnut block steps over a pale floor, with vents set flush so nothing breaks the line.</p></div><span class="draft">Draft grouping</span></div></a>
+        <a class="card c3" href="#"><div class="ph"><img src="../../src/assets/images/wide-pine-living-room-stone-fireplace.jpg" alt="" loading="lazy"></div><div class="cap"><div><h3 class="h3">Wide Pine Farmhouse</h3><p>Honey-toned pine boards with the width and character of an older house.</p></div><span class="draft">Draft grouping</span></div></a>
+        <a class="card c4" href="#"><div class="ph"><img src="../../src/assets/images/dark-staircase-switchback-overhead.jpg" alt="" loading="lazy"></div><div class="cap"><div><h3 class="h3">Dark Staircase</h3><p>Dark-stained treads against crisp white balusters, climbing through the centre of the house.</p></div><span class="draft">Draft grouping</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" data-nav="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Services</p><h2 class="h2">What we make.</h2></div><a class="link" href="#">All services</a></div>
+      <div class="services">
+        <div><span class="ph"><img src="../../src/assets/images/reclaimed-herringbone-flush-vent.jpg" alt=""></span><h3 class="h3">Patterned flooring</h3><p>Herringbone, chevron, Versailles and borders, laid out so every focal point lands on centre.</p></div>
+        <div><span class="ph"><img src="../../src/assets/images/dark-stair-treads-white-balusters.jpg" alt=""></span><h3 class="h3">Staircases and recaps</h3><p>New stairs built and finished in our shop, or worn ones recapped to match your floors.</p></div>
+        <div><span class="ph"><img src="../../src/assets/images/reclaimed-star-pattern-floor-overhead.jpg" alt=""></span><h3 class="h3">Reclaimed hardwood</h3><p>Barn wood with its saw marks and nail holes intact, graded by hand before it goes down.</p></div>
+        <div><span class="ph"><img src="../../src/assets/images/flush-vent-closeup-light-floor.jpg" alt=""></span><h3 class="h3">Flush mount vents</h3><p>Vents made to match and set level with the floor, so furniture can go anywhere.</p></div>
+        <div><span class="ph"><img src="../../src/assets/images/custom-finish-stain-sample-boards.jpg" alt=""></span><h3 class="h3">Custom finishes</h3><p>Careful sanding, stain tested on your own floor, then three coats of finish.</p></div>
+        <div><span class="ph"><img src="../../src/assets/images/team-cutting-boards-attic.jpg" alt=""></span><h3 class="h3">Installation</h3><p>How every job runs, from the first measure to the last coat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process" id="process" data-nav="process">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">How a job runs</p><h2 class="h2">What happens after you call.</h2></div><a class="link" href="#">See the process</a></div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3 class="h3">We come and measure</h3><p>Garnet walks the rooms with you and measures everything by laser.</p></li>
+        <li><span class="n">02</span><h3 class="h3">Samples on your floor</h3><p>We stain samples on your own wood, in your own light.</p></li>
+        <li><span class="n">03</span><h3 class="h3">The part no one sees</h3><p>Squeaks fixed, moisture checked, subfloor flat.</p></li>
+        <li><span class="n">04</span><h3 class="h3">Built and laid</h3><p>Stairs and vents made in our shop. Floors fitted one board at a time.</p></li>
+        <li><span class="n">05</span><h3 class="h3">Three coats, then keys back</h3><p>We clean up and walk the floor with you.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tst">
+    <img src="../../src/assets/images/dark-staircase-switchback-overhead.jpg" alt="">
+    <div class="q"><div class="mark" aria-hidden="true">&ldquo;</div><blockquote>Garnet came on site, was professional and gave us great feedback on what our options were, taking into account more than just the stairs. We were very pleased with the end result.</blockquote><p style="margin-top:24px"><b>Sarah</b><br><span class="muted">Homeowner, stair remodel</span></p></div>
+  </section>
+
+  <section class="section" id="about" data-nav="about">
+    <div class="wrap about">
+      <img src="../../src/assets/images/everwood-team-portrait.jpg" alt="">
+      <div><p class="eyebrow">The family behind the floors</p><h2 class="h2" style="margin-top:14px">Garnet, Neil and a shop in Grand Valley.</h2><p class="muted" style="margin-top:20px;max-width:46ch">Garnet Gaudet grew up on a working farm, earned his Red Seal in finish carpentry and spent years in high-end cabinetry and furniture making. He started Everwood with his father-in-law, Neil, who brings over 30 years of woodworking of his own.</p><a class="link" href="#">Our story</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="journal" data-nav="journal" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Journal</p><h2 class="h2">Notes from the floor.</h2></div><a class="link" href="#">All notes</a></div>
+      <div class="notes">
+        <div><img src="../../src/assets/images/chevron-floor-dining.jpg" alt=""><h3 class="h3">Herringbone, chevron or Versailles: how to choose</h3></div>
+        <div><img src="../../src/assets/images/reclaimed-plank-closeup-banner.jpg" alt=""><h3 class="h3">Why reclaimed wood behaves differently</h3></div>
+        <div><img src="../../src/assets/images/custom-finish-stain-sample-boards.jpg" alt=""><h3 class="h3">Oil stain or penetrating oil: choosing a finish</h3></div>
+        <div><img src="../../src/assets/images/walnut-and-maple-block-steps.jpg" alt=""><h3 class="h3">Recap or rebuild: what your stairs need</h3></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section where" id="where">
+    <div class="wrap mapwrap" id="mapwrap">
+      <svg id="map" viewBox="0 0 600 850" role="img" aria-label="Map of the area from Guelph and Brampton north to Parry Sound and the Muskoka lakes, with pins on the towns Everwood serves"></svg>
+      <div class="mapside">
+        <div>
+          <p class="eyebrow">Where we work</p>
+          <h2 class="h2">From Guelph to the Muskoka lakes.</h2>
+          <p class="muted" style="margin-top:14px;max-width:40ch">Based in Grand Valley. Homes, cottages and boathouses across the region.</p>
+        </div>
+        <ul class="regions" id="regions"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mail" id="start">
+    <div class="wrap">
+      <div class="mail-head" id="mailHead">
+        <div class="mh-write"><p class="eyebrow">Tell us about your floor</p><h2 class="h2">Write Garnet a note.</h2></div>
+        <div class="mh-sent" role="status" aria-live="polite"><p class="eyebrow">In the mail</p><h2 class="h2">Your note is on its way to Garnet.</h2></div>
+      </div>
+      <div class="stage" id="stage">
+        <form class="sheet" id="sheet" novalidate>
+          <div class="sheet-top"><span class="date" id="noteDate"></span><img src="assets/everwood-logo-walnut.png" alt="" class="sheet-logo"></div>
+          <p class="note">Hi Garnet, I have a <label class="sr" for="n1">Room</label><select id="n1"><option>living room</option><option>staircase</option><option>kitchen</option><option>cottage</option><option>whole house</option></select>
+            in <label class="sr" for="n2">Town</label><input type="text" id="n2" placeholder="your town">
+            that's about <span class="tape inline" style="--p:0.180"><span class="blade"></span><span class="case"></span><input type="range" min="50" max="2000" step="10" value="400" aria-label="Room size in square feet" aria-valuetext="400 square feet"></span><b class="live" data-sqft>400</b>&nbsp;sq&nbsp;ft,
+            and I'm thinking about <label class="sr" for="n3">Work</label><select id="n3"><option>a patterned floor</option><option>new stairs</option><option>reclaimed wood</option><option>a refinish</option><option>not sure yet</option></select>.
+            You can reach me at <label class="sr" for="n4">Email or phone</label><input type="text" id="n4" class="w" placeholder="email or phone">.</p>
+          <p class="sign">Thanks,<br><label class="sr" for="n5">Your name</label><input type="text" id="n5" placeholder="your name"></p>
+          <div class="sheet-foot"><button class="btn btn-primary" type="submit">Fold it and mail it</button><span class="fine" data-boards></span></div>
+        </form>
+
+        <div class="mini-letter" id="mini" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="env" id="env" aria-hidden="true">
+          <div class="env-back"></div>
+          <div class="env-flap"></div>
+          <div class="env-front">
+            <div class="addr">Garnet Gaudet<br>Everwood Custom Contracting<br>Grand Valley, Ontario</div>
+          </div>
+          <div class="stamp"><img src="assets/everwood-mark-walnut.png" alt=""><span>EVERWOOD</span></div>
+          <svg class="postmark" viewBox="0 0 120 120"><defs><path id="pmc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="52" /><circle cx="60" cy="60" r="34"/><text><textPath href="#pmc">GRAND VALLEY · ONTARIO · </textPath></text><text x="60" y="66" text-anchor="middle" class="pmd" id="pmDate"></text><path d="M112 44c14 0 14 8 28 8s14-8 28-8M112 60c14 0 14 8 28 8s14-8 28-8M112 76c14 0 14 8 28 8s14-8 28-8"/></svg>
+        </div>
+
+        <div class="sent" id="sent" hidden>
+          <div class="confirm-art" id="confirmArt" data-style="c" aria-hidden="true">
+            <!-- A · Stamped envelope -->
+            <svg class="art art-a" viewBox="0 0 320 200">
+              <g class="env-drop">
+                <g transform="rotate(-4 160 104)">
+                  <rect x="50" y="40" width="220" height="134" class="paper"/>
+                  <path d="M50 40 L160 112 L270 40" class="ln"/>
+                  <path d="M50 174 L132 102 M270 174 L188 102" class="ln thin"/>
+                  <rect x="222" y="52" width="34" height="40" class="stamp"/><rect x="226" y="56" width="26" height="32" fill="none" stroke="var(--brass)" stroke-width=".8"/>
+                  <path d="M239 64 l8 8 -8 8 -8 -8z" class="ink"/>
+                  <path d="M92 138h64M92 148h84M92 158h50" class="ln thin"/>
+                </g>
+                <g class="pm">
+                  <circle cx="188" cy="86" r="22" class="brassln"/><circle cx="188" cy="86" r="14" class="brassln"/>
+                  <path d="M128 74c10 0 10 6 20 6s10-6 20-6M128 86c10 0 10 6 20 6s10-6 20-6M128 98c10 0 10 6 20 6s10-6 20-6" class="brassln"/>
+                  <text x="188" y="89" text-anchor="middle" class="pmt" data-pm></text>
+                </g>
+              </g>
+            </svg>
+            <!-- B · Wax seal -->
+            <svg class="art art-b" viewBox="0 0 320 200">
+              <defs><radialGradient id="wax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C9A465"/><stop offset=".55" stop-color="#A8834A"/><stop offset="1" stop-color="#6E4F25"/></radialGradient></defs>
+              <rect x="60" y="34" width="200" height="132" class="paper"/>
+              <path d="M60 34 L160 104 L260 34" class="ln"/>
+              <g class="seal">
+                <path d="M160 70c9-3 15 4 22 6 8 2 15 7 14 15-1 7 6 12 3 20-3 7-11 8-15 14-5 6-11 11-19 9-8-2-14 3-21-2-7-4-9-12-14-18-5-6-11-11-8-19 2-8 10-11 13-18 4-7 8-13 16-12 3 0 6 6 9 5z" fill="url(#wax)"/>
+                <circle cx="160" cy="104" r="22" class="sealring"/>
+                <path d="M160 88l16 16-16 16-16-16z" class="sealmark"/>
+                <path d="M156 97h9M156 97v14h9M156 104h7" class="sealE"/>
+              </g>
+            </svg>
+            <!-- C · Country mailbox -->
+            <svg class="art art-c" viewBox="0 0 320 200">
+              <path d="M40 188h240" class="ln thin"/>
+              <rect x="172" y="112" width="12" height="76" class="post"/>
+              <path d="M116 48 H222 a26 26 0 0 1 26 26 V112 H142" class="paper"/>
+              <path d="M116 48 H222 a26 26 0 0 1 26 26 V112 H142" class="ln"/>
+              <path d="M150 62 H226" class="ln thin"/>
+              <text x="194" y="92" text-anchor="middle" class="boxt">EVERWOOD</text>
+              <path d="M90 112 V74 a26 26 0 0 1 52 0 V112 Z" class="paper"/>
+              <path d="M90 112 V74 a26 26 0 0 1 52 0 V112 Z" class="ln"/>
+              <g class="peek"><rect x="72" y="84" width="48" height="30" class="paper2" transform="rotate(-10 96 99)"/><path d="M72 84 l24 15 24 -15" class="ln thin" transform="rotate(-10 96 99)"/></g>
+              <path d="M96 112 V76 a20 20 0 0 1 40 0 V112" class="ln thin"/>
+              <g class="flag"><path d="M252 100 V58" class="flagpole"/><rect x="252" y="58" width="28" height="16" class="flagcloth"/></g>
+            </svg>
+            <!-- D · Route to Grand Valley -->
+            <svg class="art art-d" viewBox="0 0 360 200">
+              <path id="routePath" d="M50 140 C110 40 220 36 282 92" class="route"/><path d="M282 92 L296 106" class="route"/>
+              <circle cx="50" cy="140" r="6" class="dotfrom"/>
+              <path d="M300 104 l10 10 -10 10 -10 -10z" class="dotto"/>
+              <text x="50" y="170" text-anchor="middle" class="rt" id="routeFrom">Your town</text>
+              <text x="300" y="150" text-anchor="middle" class="rt strong">Grand Valley</text>
+              <g class="mover" opacity="0">
+                <rect x="-15" y="-10" width="30" height="20" class="paper"/><path d="M-15 -10 L0 1 L15 -10" class="ln thin"/>
+                <animateMotion dur="2.6s" fill="freeze" begin="indefinite" id="routeAnim" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.65 0 0.35 1"><mpath href="#routePath"/></animateMotion><set attributeName="opacity" to="1" begin="routeAnim.begin"/>
+              </g>
+            </svg>
+          </div>
+          <p class="fine">Garnet replies within 24 hours. Conditions apply.<br>Demo only: nothing is actually sent yet.</p>
+          <button class="btn btn-primary" type="button" id="again">Write another note</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer data-tone="dark"><div class="wrap">Everwood Custom Contracting · Grand Valley, Ontario · 519-216-1578</div></footer>
+
+<script>
+const nav = document.getElementById('gnav');
+const rows = [...nav.querySelectorAll('nav .row')];
+const allRows = [...nav.querySelectorAll('.row')];
+let darks = [...document.querySelectorAll('[data-tone="dark"]')];
+window.__refreshDarks = () => { darks = [...document.querySelectorAll('[data-tone="dark"]')]; update(); };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const hovered = new Set();
+allRows.forEach(r => {
+  const on = () => { hovered.add(r); update(); }, off = () => { hovered.delete(r); update(); };
+  r.addEventListener('mouseenter', on); r.addEventListener('mouseleave', off);
+  r.addEventListener('focus', on); r.addEventListener('blur', off);
+});
+function update() {
+  const vh = innerHeight, centre = vh * 0.45;
+  // Only the section you are in shows its name. It grows as you move into the section.
+  rows.forEach(r => {
+    const b = document.getElementById(r.dataset.for).getBoundingClientRect();
+    const inside = b.top <= centre && b.bottom >= centre;
+    const depth = inside ? clamp(Math.min(centre - b.top, b.bottom - centre) / (vh * 0.35)) : 0;
+    r.style.setProperty('--f', depth.toFixed(3));
+    r.classList.toggle('show', inside || hovered.has(r));
+    if (inside) r.setAttribute('aria-current', 'location'); else r.removeAttribute('aria-current');
+    const lb = r.querySelector('.lbl').getBoundingClientRect(), ly = lb.top + lb.height / 2;
+    r.querySelector('.lbl').classList.toggle('light', darks.some(d => { const b = d.getBoundingClientRect(); return ly >= b.top && ly < b.bottom; }));
+  });
+  // Logo and Start show their words only on hover or keyboard focus.
+  nav.querySelectorAll('.brand,.start').forEach(r => r.classList.toggle('show', hovered.has(r)));
+  // Frost tints darker over dark sections so the type stays readable.
+  const nb = nav.getBoundingClientRect(), ny = nb.top + nb.height / 2;
+  nav.classList.toggle('on-dark', darks.some(d => { const b = d.getBoundingClientRect(); return ny >= b.top && ny < b.bottom; }));
+}
+addEventListener('scroll', update, { passive: true });
+addEventListener('resize', update);
+update();
+/* Nav option switcher */
+function setNav(m) {
+  document.body.className = 'nav-' + m;
+  document.querySelectorAll('.switch [data-nav]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nav === m));
+  update();
+}
+document.querySelectorAll('.switch [data-nav]').forEach(b => b.addEventListener('click', () => setNav(b.dataset.nav)));
+function setWl(m) {
+  document.getElementById('works').className = 'works wl-' + m;
+  document.querySelectorAll('.switch [data-wl]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wl === m));
+}
+document.querySelectorAll('.switch [data-wl]').forEach(b => b.addEventListener('click', () => setWl(b.dataset.wl)));
+setWl(new URLSearchParams(location.search).get('wl') || 'a');
+/* Tape measures */
+document.querySelectorAll('form').forEach(form => {
+  const tapes = form.querySelectorAll('.tape');
+  tapes.forEach(t => {
+    const r = t.querySelector('input');
+    const upd = () => {
+      t.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min)).toFixed(3));
+      r.setAttribute('aria-valuetext', r.value + ' square feet');
+      form.querySelectorAll('[data-sqft]').forEach(e => e.textContent = (+r.value).toLocaleString());
+      form.querySelectorAll('[data-boards]').forEach(e => e.textContent = `About ${Math.round(r.value / (5 / 12 * 4)).toLocaleString()} boards of 5-inch oak, if each were 4 feet long. Laid one at a time.`);
+    };
+    r.addEventListener('input', upd); upd();
+  });
+});
+setNav(new URLSearchParams(location.search).get('nav') || 'c');
+/* Notebook note: fold, envelope, stamp, send */
+{
+  const stage = document.getElementById('stage'), sheet = document.getElementById('sheet'), env = document.getElementById('env');
+  const sent = document.getElementById('sent'), again = document.getElementById('again'), head = document.getElementById('mailHead');
+  const mini = document.getElementById('mini');
+  const today = new Date();
+  document.getElementById('noteDate').textContent = today.toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' });
+  document.getElementById('pmDate').textContent = today.toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }).toUpperCase();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = 'cubic-bezier(0.65,0,0.35,1)';
+  let mode = new URLSearchParams(location.search).get('mail') || 'a';
+  const setMode = m => { mode = m; document.querySelectorAll('.switch [data-mail]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mail === m)); reset(); };
+  document.querySelectorAll('.switch [data-mail]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mail)));
+  let fold = null;
+  const rel = el => { const r = el.getBoundingClientRect(), st = stage.getBoundingClientRect(); return { x: r.left - st.left, y: r.top - st.top, w: r.width, h: r.height }; };
+
+  async function finish() {
+    stage.classList.add('s-close'); await wait(750);
+    stage.classList.add('s-stamp'); await wait(900);
+    stage.classList.add('s-away'); await wait(1000);
+    showSent();
+  }
+  const art = document.getElementById('confirmArt');
+  function showSent() {
+    document.getElementById('routeFrom').textContent = (document.getElementById('n2').value.trim() || 'Your town');
+    art.querySelectorAll('[data-pm]').forEach(t => t.textContent = today.toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }).toUpperCase());
+    sheet.style.visibility = 'hidden'; env.style.opacity = 0;
+    head.classList.add('is-sent'); sent.hidden = false; again.focus({ preventScroll: true });
+    const ra = document.getElementById('routeAnim'); if (ra && !reduceM) ra.beginElement();
+  }
+  const setArt = m => {
+    art.dataset.style = m;
+    document.querySelectorAll('.switch [data-art]').forEach(b => b.setAttribute('aria-pressed', b.dataset.art === m));
+    if (!sent.hidden) { sent.hidden = true; void sent.offsetWidth; sent.hidden = false; const ra = document.getElementById('routeAnim'); if (ra && !reduceM) ra.beginElement(); }
+  };
+  document.querySelectorAll('.switch [data-art]').forEach(b => b.addEventListener('click', () => setArt(b.dataset.art)));
+  document.getElementById('jumpSent').addEventListener('click', () => { document.getElementById('start').scrollIntoView(); showSent(); });
+  setArt(new URLSearchParams(location.search).get('art') || 'c');
+
+  async function foldA() {
+    // Flatten the page's slight tilt, then build a three-panel copy of it in the same spot.
+    sheet.style.transition = 'transform .4s ' + ease; sheet.style.transform = 'none'; await wait(420);
+    const r = rel(sheet);
+    fold = document.createElement('div'); fold.className = 'fold';
+    Object.assign(fold.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+    for (const part of ['mid', 'bot', 'top']) {
+      const panel = document.createElement('div'); panel.className = 'panel p-' + part;
+      const front = document.createElement('div'); front.className = 'face front';
+      const copy = sheet.cloneNode(true); copy.removeAttribute('id'); copy.setAttribute('inert', '');
+      copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      front.appendChild(copy);
+      const back = document.createElement('div'); back.className = 'face back';
+      panel.append(front, back); fold.appendChild(panel);
+    }
+    stage.appendChild(fold); sheet.style.visibility = 'hidden';
+    await wait(60);
+    fold.classList.add('f1'); await wait(800);   // bottom third folds up
+    fold.classList.add('f2'); await wait(800);   // top third folds down
+    // The folded letter is the middle third: shrink it evenly (no squash) above the envelope.
+    stage.classList.add('s-show');
+    const e = rel(env), s = (e.w * 0.86) / r.w;
+    const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    const dx = e.x + e.w / 2 - cx;
+    fold.style.transition = `transform .9s ${ease}`;
+    fold.style.transform = `translate(${dx}px, ${e.y - 50 - cy}px) scale(${s})`;
+    await wait(950);
+    fold.style.transition = `transform .8s ${ease}`;
+    fold.style.transform = `translate(${dx}px, ${e.y + e.h * 0.62 - cy}px) scale(${s})`;
+    await wait(850);
+    fold.style.opacity = 0;
+  }
+
+  async function foldB() {
+    const r = rel(sheet);
+    sheet.style.transition = `opacity .5s ${ease}, transform .6s ${ease}`;
+    sheet.style.opacity = 0; sheet.style.transform = 'scale(.96)';
+    mini.style.transition = 'none';
+    mini.style.transform = `translateY(${r.y + r.h / 2 - mini.offsetHeight / 2}px)`;
+    await wait(30);
+    mini.style.transition = ''; mini.style.opacity = 1;
+    await wait(500);
+    stage.classList.add('s-show');
+    const e = rel(env);
+    mini.style.transform = `translateY(${e.y - 40 - mini.offsetHeight}px)`; await wait(850);
+    mini.style.transform = `translateY(${e.y + e.h * 0.62 - mini.offsetHeight / 2}px)`; await wait(850);
+    mini.style.opacity = 0;
+  }
+
+  async function foldC() {
+    stage.classList.add('c-big');
+    sheet.style.transition = 'transform .4s ' + ease; sheet.style.transform = 'none'; await wait(420);
+    const r = rel(sheet);
+    // Envelope the size of the page appears under it; the page slides straight down into it.
+    env.style.top = (r.y + r.h * 0.55) + 'px';
+    stage.classList.add('s-show'); await wait(500);
+    const e = rel(env);
+    sheet.style.transition = `transform 1s ${ease}`;
+    sheet.style.transform = `translateY(${e.y + 30 - r.y}px)`;
+    await wait(1050);
+    sheet.style.opacity = 0;
+    stage.classList.add('s-close'); await wait(750);
+    stage.classList.add('s-shrink'); await wait(900);
+  }
+
+  sheet.addEventListener('submit', async e => {
+    e.preventDefault();
+    // FORM SERVICE HOOK: send the note's fields here before the animation (static demo: nothing is sent).
+    if (reduceM) { showSent(); return; }
+    sheet.querySelector('button[type=submit]').disabled = true;
+    if (mode === 'a') await foldA(); else if (mode === 'b') await foldB(); else await foldC();
+    await finish();
+  });
+
+  function reset() {
+    stage.className = 'stage'; sent.hidden = true; head.classList.remove('is-sent');
+    if (fold) { fold.remove(); fold = null; }
+    env.style.top = ''; env.style.opacity = ''; mini.style.opacity = 0; mini.style.transform = '';
+    sheet.style.transition = 'none'; sheet.style.transform = ''; sheet.style.filter = ''; sheet.style.visibility = ''; sheet.style.opacity = 1;
+    sheet.querySelector('button[type=submit]').disabled = false;
+    requestAnimationFrame(() => { sheet.style.transition = ''; });
+  }
+  again.addEventListener('click', () => { reset(); sheet.reset(); sheet.querySelector('.tape input').dispatchEvent(new Event('input')); sheet.querySelector('select').focus(); });
+  setMode(mode);
+}
+
+/* Services icon options */
+{
+  const icons = { a: '<path d="M4 3h5v12h12v5H4z"/><path d="M9 7h2M9 11h2M13 15v2M17 15v2"/>', b: '<path d="M2 12L15 7v8H2z"/><path d="M2 15l1.3 1.8 1.3-1.8l1.3 1.8 1.3-1.8l1.3 1.8 1.3-1.8l1.3 1.8 1.3-1.8l1.3 1.8 1.3-1.8"/><path d="M15 6h6v10h-6z"/><path d="M17 9h2v4h-2z"/>', c: '<path d="M3 5h10v6H3z"/><path d="M8 11v10"/><path d="M13 7h3v2h-3"/>' };
+  const svg = document.querySelector('.gnav [data-for="services"] svg');
+  const set = m => { svg.innerHTML = icons[m]; document.querySelectorAll('.switch [data-icon]').forEach(b => b.setAttribute('aria-pressed', b.dataset.icon === m)); };
+  document.querySelectorAll('.switch [data-icon]').forEach(b => b.addEventListener('click', () => set(b.dataset.icon)));
+  set(new URLSearchParams(location.search).get('icon') || 'c');
+}
+document.querySelectorAll('.switch [data-map]').forEach(b => b.addEventListener('click', () => window.__setMapTheme(b.dataset.map)));
+/* ---------- Where we work map ---------- */
+{
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const svg = document.getElementById('map');
+  const B = { n: 45.62, s: 43.2, w: -81.25, e: -78.85 }, MW = 600, MH = 850;
+  const P = ([lat, lon]) => [((lon - B.w) / (B.e - B.w)) * MW, ((B.n - lat) / (B.n - B.s)) * MH];
+  const smooth = (pts, close = true) => { // Catmull-Rom to Bezier
+    const p = pts.map(P), n = p.length; let d = `M${p[0][0]},${p[0][1]}`;
+    for (let i = 0; i < (close ? n : n - 1); i++) {
+      const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+    }
+    return d + (close ? 'Z' : '');
+  };
+  const water = {
+    ontario: [[43.2, -79.75], [43.26, -79.86], [43.32, -79.80], [43.40, -79.70], [43.48, -79.62], [43.55, -79.55], [43.60, -79.47], [43.63, -79.38], [43.67, -79.28], [43.72, -79.18], [43.78, -79.08], [43.83, -78.95], [43.86, -78.85], [43.2, -78.85]],
+    georgian: [[44.50, -80.22], [44.53, -80.05], [44.56, -79.98], [44.68, -79.93], [44.76, -79.87], [44.82, -79.80], [44.90, -79.86], [45.02, -79.93], [45.14, -80.00], [45.26, -80.05], [45.36, -80.10], [45.46, -80.20], [45.56, -80.32], [45.62, -80.40], [45.62, -81.25], [45.05, -81.25], [44.85, -81.12], [44.70, -81.04], [44.60, -80.95], [44.57, -80.78], [44.53, -80.55], [44.50, -80.36]],
+    simcoe: [[44.38, -79.69], [44.36, -79.60], [44.30, -79.54], [44.22, -79.48], [44.20, -79.40], [44.27, -79.30], [44.40, -79.18], [44.48, -79.17], [44.55, -79.27], [44.60, -79.40], [44.55, -79.45], [44.45, -79.48], [44.40, -79.58]],
+    couch: [[44.60, -79.42], [44.66, -79.41], [44.73, -79.38], [44.70, -79.34], [44.62, -79.36]],
+    muskoka: [[44.95, -79.53], [45.00, -79.44], [45.07, -79.48], [45.10, -79.58], [45.03, -79.65]],
+    rosseau: [[45.13, -79.57], [45.16, -79.50], [45.26, -79.58], [45.22, -79.67]],
+    joseph: [[45.14, -79.70], [45.20, -79.67], [45.29, -79.77], [45.23, -79.83]],
+  };
+  const defs = el('defs', {}, svg);
+  const pat = el('pattern', { id: 'grain', width: 120, height: 14, patternUnits: 'userSpaceOnUse' }, defs);
+  el('path', { d: 'M0 7 C30 2 60 12 90 7 S120 4 120 7', fill: 'none', class: 'grainline', 'stroke-width': 1 }, pat);
+  const land = el('rect', { x: 0, y: 0, width: MW, height: MH, class: 'land' }, svg);
+  const wg = el('g', {}, svg);
+  Object.values(water).forEach(pts => el('path', { d: smooth(pts), class: 'water' }, wg));
+  // labels for water + GTA
+  const lab = (t, ll, cls, anchor = 'start', dx = 0, dy = 0) => { const [x, y] = P(ll); const e = el('text', { x: x + dx, y: y + dy, class: cls, 'text-anchor': anchor }, svg); e.textContent = t; return e; };
+  lab('GEORGIAN BAY', [45.15, -80.75], 'wlab', 'middle');
+  lab('LAKE ONTARIO', [43.45, -79.15], 'wlab', 'middle');
+  lab('LAKE SIMCOE', [44.40, -79.38], 'wlab sm', 'middle');
+  // GTA zone
+  const [tx, ty] = P([43.70, -79.45]);
+  el('ellipse', { cx: tx, cy: ty, rx: 70, ry: 42, class: 'gta' }, svg);
+  lab('GTA', [43.86, -79.42], 'glab', 'middle');
+  { const [x, y] = P([43.65, -79.38]); el('rect', { x: x - 4, y: y - 4, width: 8, height: 8, class: 'ref' }, svg); lab('Toronto', [43.65, -79.38], 'reflab', 'start', 10, 4); }
+  // Muskoka halo
+  { const [x, y] = P([45.10, -79.55]); el('ellipse', { cx: x, cy: y, rx: 60, ry: 55, class: 'halo', 'data-region': '3' }, svg); }
+  const towns = [
+    ['Grand Valley', [43.90, -80.32], 0, 'end', -14, 5, true],
+    ['Orangeville', [43.92, -80.10], 0, 'start', 14, -6, true],
+    ['Fergus', [43.705, -80.377], 1, 'end', -12, 5],
+    ['Erin', [43.77, -80.07], 1, 'start', 12, 10],
+    ['Guelph', [43.545, -80.25], 1, 'end', -12, 5],
+    ['Brampton', [43.73, -79.76], 2, 'start', 12, -6],
+    ['Port Carling', [45.12, -79.58], 3, 'end', -12, 18],
+    ['Muskoka', [45.04, -79.31], 3, 'middle', 0, 26],
+    ['Parry Sound', [45.35, -80.03], 3, 'end', -12, 5],
+  ];
+  const pinsG = el('g', {}, svg);
+  const pins = towns.map(([name, ll, r, anchor, dx, dy, home]) => {
+    const [x, y] = P(ll);
+    const g = el('g', { class: 'pin', 'data-region': r }, pinsG);
+    if (home && !reduce) el('circle', { cx: x, cy: y, r: 10, class: 'pulsec pulse' }, g);
+    el('circle', { cx: x, cy: y, r: home ? 9 : 6.5, class: 'pinc' }, g);
+    el('circle', { cx: x, cy: y, r: home ? 3.5 : 2.4, class: 'pindot' }, g);
+    const t = el('text', { x: x + dx, y: y + dy, 'text-anchor': anchor, class: home ? 'tlab home' : 'tlab' }, g); t.textContent = name;
+    return g;
+  });
+  // compass + scale
+  el('path', { d: 'M560 40 l6 18 -6 -5 -6 5z', class: 'pinc' }, svg);
+  el('text', { x: 560, y: 74, 'text-anchor': 'middle', class: 'reflab' }, svg).textContent = 'N';
+
+  const style = el('style', {}, svg);
+  style.textContent = `
+    .land{fill:var(--m-land)} .water{fill:url(#grain);} .grainline{stroke:var(--m-grain)}
+    .water{stroke:var(--m-shore);stroke-width:1.2}
+    #map .water{fill:var(--m-water)}
+    .wlab{font:600 11px 'Manrope Variable';letter-spacing:.3em;fill:var(--m-wlab)} .wlab.sm{font-size:8px;letter-spacing:.2em}
+    .gta{fill:none;stroke:var(--m-wlab);stroke-dasharray:3 5} .glab{font:700 10px 'Manrope Variable';letter-spacing:.3em;fill:var(--m-wlab)}
+    .ref{fill:none;stroke:var(--m-ref);stroke-width:1.5} .reflab{font:500 12px 'Manrope Variable';fill:var(--m-ref)}
+    .halo{fill:#A8834A;opacity:.12;transition:opacity .5s}
+    .halo.hot{opacity:.28}
+    .pinc{fill:#A8834A;stroke:var(--m-ring);stroke-width:2} .pindot{fill:var(--m-land)}
+    .pulsec{fill:#A8834A}
+    .tlab{font:600 13px 'Manrope Variable';fill:var(--m-text);paint-order:stroke;stroke:var(--m-land);stroke-width:4px;stroke-linejoin:round}
+    .tlab.home{font:500 17px 'Fraunces Variable'}
+  `;
+  // water fill: solid + grain overlay
+  Object.values(water).forEach(pts => el('path', { d: smooth(pts), fill: 'url(#grain)' }, wg));
+  const wrap = document.getElementById('mapwrap');
+  const themes = {
+    dark: { '--m-land': '#2B1E16', '--m-water': '#3B2A1F', '--m-grain': 'rgba(201,174,128,.28)', '--m-shore': 'rgba(201,174,128,.5)', '--m-wlab': 'rgba(201,174,128,.7)', '--m-ref': 'rgba(245,241,234,.6)', '--m-ring': '#F5F1EA', '--m-text': '#F5F1EA' },
+    light: { '--m-land': '#EDE6DA', '--m-water': '#D8CFC2', '--m-grain': 'rgba(122,90,43,.25)', '--m-shore': 'rgba(122,90,43,.45)', '--m-wlab': '#7A5A2B', '--m-ref': '#5E4F44', '--m-ring': '#2B1E16', '--m-text': '#2B1E16' },
+  };
+  const setTheme = t => { for (const [k, v] of Object.entries(themes[t])) svg.style.setProperty(k, v); wrap.classList.toggle('light', t === 'light'); const sec = document.getElementById('where'); if (t === 'dark') sec.setAttribute('data-tone','dark'); else sec.removeAttribute('data-tone'); sec.classList.toggle('dark', t === 'dark'); document.querySelectorAll('.switch [data-map]').forEach(x => x.setAttribute('aria-pressed', x.dataset.map === t)); if (window.__refreshDarks) window.__refreshDarks(); wrap.querySelectorAll('.toggle button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === t)); };
+  wrap.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  window.__setMapTheme = setTheme;
+  setTheme(new URLSearchParams(location.search).get('map') || 'light');
+
+  const regions = [['Home base', 'Grand Valley, Orangeville'], ['Wellington and Guelph', 'Fergus, Erin, Guelph'], ['GTA West', 'Brampton'], ['Muskoka and cottage country', 'Port Carling, Parry Sound, the Muskoka lakes']];
+  const ul = document.getElementById('regions');
+  const halo = svg.querySelector('.halo');
+  regions.forEach(([r, tw], i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button"><span class="r">${r}</span><span class="tw">${tw}</span></button>`;
+    const b = li.firstChild;
+    const on = () => { pins.forEach(p => { const m = +p.dataset.region === i; p.classList.toggle('hot', m); p.classList.toggle('dim', !m); }); halo.classList.toggle('hot', i === 3); b.classList.add('hot'); };
+    const off = () => { pins.forEach(p => p.classList.remove('hot', 'dim')); halo.classList.remove('hot'); b.classList.remove('hot'); };
+    b.addEventListener('mouseenter', on); b.addEventListener('focus', on); b.addEventListener('mouseleave', off); b.addEventListener('blur', off);
+    ul.appendChild(li);
+  });
+}
+
+</script>
+</body>
+</html>

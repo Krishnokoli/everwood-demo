@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Everwood · Round 3 · Vertical floating nav</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/fraunces/opsz.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/fraunces/opsz-italic.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/manrope/index.css">
+<style>
+:root{
+  --paper:#F5F1EA; --paper-deep:#EDE6DA; --walnut:#2B1E16; --walnut-soft:#5E4F44;
+  --brass:#A8834A; --brass-ink:#7A5A2B; --line:#D8CFC2; --paper-muted:#C9AE80;
+  --serif:'Fraunces Variable',Georgia,serif; --sans:'Manrope Variable',system-ui,sans-serif;
+  --ease:cubic-bezier(0.65,0,0.35,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--walnut);font:400 1rem/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.eyebrow{font:700 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass-ink);margin:0}
+.h1{font:400 clamp(2.4rem,5.4vw,4.6rem)/1.02 var(--serif);letter-spacing:-.025em;margin:0}
+.h2{font:400 clamp(1.9rem,3.6vw,3rem)/1.06 var(--serif);letter-spacing:-.02em;margin:0}
+.h3{font:500 1.3rem/1.2 var(--serif);margin:0}
+.muted{color:var(--walnut-soft)}
+.section{padding:clamp(80px,10vw,144px) 0}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.3em;border-radius:99px;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--walnut);color:var(--paper)}
+.btn-brass{background:var(--brass);color:var(--walnut)}
+
+/* ================= Vertical floating nav ================= */
+body{--gut:max(48px, calc(230px - max(0px, (100vw - 1280px) / 2)))}
+body.side-left .wrap{padding-left:var(--gut)}
+body.side-right .wrap{padding-right:var(--gut)}
+body.side-left .proof{padding-left:230px}body.side-right .proof{padding-right:230px}
+.fnav{position:fixed;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;align-items:stretch;width:176px;
+  padding:14px 10px 10px;border-radius:28px;background:rgba(245,241,234,.88);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 22px 44px -24px rgba(43,30,22,.6),0 0 0 1px rgba(43,30,22,.08)}
+.side-left .fnav{left:22px}
+.side-right .fnav{right:22px}
+.fnav .brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:14px;padding:4px 0 6px}
+.fnav .brand .mark{width:34px}
+.fnav .brand .word{display:none}
+.fnav .brand .spine{width:22px;height:auto;max-height:112px;overflow:hidden;object-fit:cover;object-position:bottom;transition:max-height .8s var(--ease),opacity .5s var(--ease),margin .8s var(--ease)}
+.fnav.unfolded .brand .spine{max-height:0;opacity:0;margin-top:-14px}
+.fnav ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.fnav li{max-height:0;opacity:0;overflow:hidden;transform:translateX(var(--from));transition:max-height .7s var(--ease),opacity .5s var(--ease),transform .7s var(--ease)}
+.side-left .fnav{--from:-10px}.side-right .fnav{--from:10px}
+.fnav li.in,.fnav:focus-within li{max-height:52px;opacity:1;transform:none}
+.fnav li a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:.95rem;padding:.62em .9em;border-radius:99px;transition:background .4s var(--ease)}
+.side-right .fnav li a{flex-direction:row-reverse;text-align:right}
+.fnav li a:hover{background:rgba(43,30,22,.07)}
+.fnav li a .lbl{flex:1}
+.fnav li a .count{font:400 .8rem var(--serif);color:var(--brass-ink)}
+.fnav li a .dot{width:6px;height:6px;border-radius:50%;background:var(--brass);transform:scale(0);transition:transform .5s var(--ease);flex:none}
+.fnav li a[aria-current] .dot{transform:scale(1)}
+.fnav .cta{margin-top:10px;justify-content:center;padding:.85em 1em}
+.fnav .menu-btn{display:none}
+@media (max-width:860px){
+  body.side-left .wrap,body.side-right .wrap,body.side-left .proof,body.side-right .proof{padding-left:20px;padding-right:20px}
+  .fnav,.side-left .fnav,.side-right .fnav{top:12px;left:12px;right:12px;width:auto;transform:none;flex-direction:row;align-items:center;justify-content:space-between;padding:6px 6px 6px 14px;gap:4px;border-radius:99px}
+  .fnav .brand{flex-direction:row;gap:8px;padding:0}
+  .fnav .brand .mark{width:22px}
+  .fnav .brand .spine{display:none}
+  .fnav .brand .word{display:block;height:17px;width:auto}
+  .fnav ul{display:none}
+  .fnav .menu-btn{display:inline-flex;margin-left:auto;background:none;border:1px solid rgba(43,30,22,.2);border-radius:99px;padding:.55em .85em;font-weight:600;font-size:.84rem}
+  .fnav .cta{margin:0;padding:.7em 1em;font-size:.84rem}
+}
+
+/* ================= Mode switcher (board chrome) ================= */
+.side-left .switch{right:16px}.side-right .switch{left:16px}
+.switch{position:fixed;bottom:16px;z-index:60;background:var(--walnut);color:var(--paper);border-radius:14px;padding:12px 14px;font-size:.82rem;max-width:300px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.switch p{margin:0 0 8px;color:#e6ddd0}
+.switch .seg{display:flex;background:rgba(245,241,234,.1);border-radius:99px;padding:3px}
+.switch button{flex:1;background:none;border:0;padding:.5em .8em;border-radius:99px;color:var(--paper);font-weight:700}
+.switch button[aria-pressed=true]{background:var(--brass);color:var(--walnut)}
+.switch .desc{margin-top:8px;color:#d4c8b6;line-height:1.45}
+
+/* ================= Page mock (same architecture as before) ================= */
+.hero{position:relative;height:100vh;min-height:620px;color:var(--paper);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,30,22,.85),rgba(43,30,22,0) 60%),linear-gradient(to right,rgba(43,30,22,.5),transparent 55%)}
+.hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(48px,8vw,96px)}
+.hero .eyebrow{color:var(--paper-muted)}
+.hero .h1{max-width:15ch;margin-top:18px}
+.hero .actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .btn-line{border:1px solid rgba(245,241,234,.6);color:var(--paper)}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.proof div{padding:30px clamp(16px,3vw,40px);border-left:1px solid var(--line)}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font:400 1.6rem/1.1 var(--serif)}
+.proof span{font-size:.85rem;color:var(--walnut-soft)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.head .h2{margin-top:14px;max-width:20ch}
+.link{font-weight:700;color:var(--brass-ink);text-decoration:none}
+.link::after{content:" \2192"}
+.work{display:grid;grid-template-columns:7fr 5fr;gap:28px}
+.work figure{margin:0}
+.work img{width:100%;object-fit:cover}
+.work .a img{aspect-ratio:4/3}.work .b img{aspect-ratio:4/5}.work .b{margin-top:120px}
+.work figcaption{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.draft{font:700 .6rem var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;padding:.25em .5em;border-radius:2px;color:var(--walnut-soft)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.services img{aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:16px}
+.services p{margin:6px 0 0;font-size:.92rem;color:var(--walnut-soft)}
+.process{background:var(--walnut);color:var(--paper)}
+.process .eyebrow{color:var(--paper-muted)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;list-style:none;padding:0;margin:0}
+.steps .n{font:400 2.6rem/1 var(--serif);color:var(--brass)}
+.steps h3{margin-top:18px}
+.steps p{font-size:.92rem;color:#d9cfc0;margin:8px 0 0}
+.tst{display:grid;grid-template-columns:5fr 7fr;background:var(--paper-deep)}
+.tst img{width:100%;height:100%;object-fit:cover;min-height:520px}
+.tst .q{padding:clamp(40px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
+.tst .mark{font:400 10rem/.6 var(--serif);color:var(--brass);height:.5em}
+.tst blockquote{margin:24px 0 0;font:italic 350 clamp(1.5rem,2.4vw,2rem)/1.35 var(--serif);max-width:30ch}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.about img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.notes img{aspect-ratio:1;object-fit:cover;width:100%;margin-bottom:14px}
+.cta{background:var(--walnut);color:var(--paper);text-align:center}
+.cta .eyebrow{color:var(--paper-muted)}
+.cta .h2{margin:16px auto 28px;max-width:18ch}
+footer{background:#21170f;color:#cfc4b4;padding:40px 0 120px;font-size:.88rem}
+
+@media (max-width:860px){
+  .proof{grid-template-columns:1fr 1fr}.proof div:nth-child(3){border-left:0}
+  .work,.services,.about,.tst{grid-template-columns:1fr}.work .b{margin-top:0}
+  .steps{grid-template-columns:1fr}.notes{grid-template-columns:1fr 1fr}
+  .tst img{min-height:300px}
+  .switch{right:16px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body class="side-left">
+
+<a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+
+<nav class="fnav" id="fnav" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Everwood Custom Contracting, home">
+    <img class="mark" src="../round-1/assets/everwood-mark-walnut.png" alt="">
+    <img class="spine" src="assets/everwood-spine-walnut.png" alt="">
+    <img class="word" src="assets/everwood-word-walnut.png" alt="">
+  </a>
+  <ul>
+    <li data-for="work"><a href="#work"><span class="dot"></span><span class="lbl">Work</span><span class="count">4</span></a></li>
+    <li data-for="services"><a href="#services"><span class="dot"></span><span class="lbl">Services</span><span class="count">6</span></a></li>
+    <li data-for="process"><a href="#process"><span class="dot"></span><span class="lbl">Process</span><span class="count">5</span></a></li>
+    <li data-for="about"><a href="#about"><span class="dot"></span><span class="lbl">About</span></a></li>
+    <li data-for="journal"><a href="#journal"><span class="dot"></span><span class="lbl">Journal</span><span class="count">4</span></a></li>
+  </ul>
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="btn btn-primary cta" href="#start">Start a project</a>
+</nav>
+
+<aside class="switch" aria-label="Prototype controls (not part of the design)">
+  <p>Prototype control · scroll the page to see the links unfold</p>
+  <div class="seg" role="group" aria-label="Nav side">
+    <button type="button" data-side="left" aria-pressed="true">Left</button>
+    <button type="button" data-side="right" aria-pressed="false">Right</button>
+  </div>
+</aside>
+
+<main id="main">
+  <section class="hero" id="top">
+    <img src="../../src/assets/images/walnut-floating-steps-flush-vent.jpg" alt="Two thick walnut block steps rising from a pale hardwood floor, with a flush vent at their base.">
+    <div class="wrap">
+      <p class="eyebrow">Grand Valley, Ontario · Family run</p>
+      <h1 class="h1">Floors and stairs, made by hand to outlast the house.</h1>
+      <div class="actions"><a class="btn btn-brass" href="#start">Start a project</a><a class="btn btn-line" href="#work">See the work</a></div>
+    </div>
+  </section>
+
+  <div class="proof wrap" style="max-width:none">
+    <div><b>Grand Valley</b><span>Based in Dufferin County</span></div>
+    <div><b>Red Seal</b><span>Certified in finish carpentry</span></div>
+    <div><b>Own shop</b><span>Stairs and vents built in-house</span></div>
+    <div><b>Three coats</b><span>Of finish on every floor</span></div>
+  </div>
+
+  <section class="section" id="work" data-nav="work">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Selected work</p><h2 class="h2">Every floor is laid out for the room it lives in.</h2></div><a class="link" href="#">All projects</a></div>
+      <div class="work">
+        <figure class="a"><img src="../../src/assets/images/forest-house-living-room-fireplace.jpg" alt=""><figcaption><span class="h3">The Forest House</span><span class="draft">Draft grouping</span></figcaption></figure>
+        <figure class="b"><img src="../../src/assets/images/walnut-steps-flush-vent.jpg" alt=""><figcaption><span class="h3">Walnut Steps</span><span class="draft">Draft grouping</span></figcaption></figure>
+        <figure class="b" style="margin-top:0"><img src="../../src/assets/images/wide-pine-living-room-stone-fireplace.jpg" alt=""><figcaption><span class="h3">Wide Pine Farmhouse</span><span class="draft">Draft grouping</span></figcaption></figure>
+        <figure class="a" style="margin-top:120px"><img src="../../src/assets/images/dark-staircase-switchback-overhead.jpg" alt=""><figcaption><span class="h3">Dark Staircase</span><span class="draft">Draft grouping</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" data-nav="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Services</p><h2 class="h2">What we make.</h2></div><a class="link" href="#">All services</a></div>
+      <div class="services">
+        <div><img src="../../src/assets/images/reclaimed-herringbone-flush-vent.jpg" alt=""><h3 class="h3">Patterned flooring</h3><p>Herringbone, chevron, Versailles and borders, laid out so every focal point lands on centre.</p></div>
+        <div><img src="../../src/assets/images/dark-stair-treads-white-balusters.jpg" alt=""><h3 class="h3">Staircases and recaps</h3><p>New stairs built and finished in our shop, or worn ones recapped to match your floors.</p></div>
+        <div><img src="../../src/assets/images/reclaimed-star-pattern-floor-overhead.jpg" alt=""><h3 class="h3">Reclaimed hardwood</h3><p>Barn wood with its saw marks and nail holes intact, graded by hand before it goes down.</p></div>
+        <div><img src="../../src/assets/images/flush-vent-closeup-light-floor.jpg" alt=""><h3 class="h3">Flush mount vents</h3><p>Vents made to match and set level with the floor, so furniture can go anywhere.</p></div>
+        <div><img src="../../src/assets/images/custom-finish-stain-sample-boards.jpg" alt=""><h3 class="h3">Custom finishes</h3><p>Careful sanding, stain tested on your own floor, then three coats of finish.</p></div>
+        <div><img src="../../src/assets/images/team-cutting-boards-attic.jpg" alt=""><h3 class="h3">Installation</h3><p>How every job runs, from the first measure to the last coat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process" id="process" data-nav="process">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">How a job runs</p><h2 class="h2">What happens after you call.</h2></div><a class="link" href="#" style="color:var(--paper-muted)">See the process</a></div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3 class="h3">We come and measure</h3><p>Garnet walks the rooms with you and measures everything by laser.</p></li>
+        <li><span class="n">02</span><h3 class="h3">Samples on your floor</h3><p>We stain samples on your own wood, in your own light.</p></li>
+        <li><span class="n">03</span><h3 class="h3">The part no one sees</h3><p>Squeaks fixed, moisture checked, subfloor flat.</p></li>
+        <li><span class="n">04</span><h3 class="h3">Built and laid</h3><p>Stairs and vents made in our shop. Floors fitted one board at a time.</p></li>
+        <li><span class="n">05</span><h3 class="h3">Three coats, then keys back</h3><p>We clean up and walk the floor with you.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tst">
+    <img src="../../src/assets/images/dark-staircase-switchback-overhead.jpg" alt="">
+    <div class="q"><div class="mark" aria-hidden="true">&ldquo;</div><blockquote>Garnet came on site, was professional and gave us great feedback on what our options were, taking into account more than just the stairs. We were very pleased with the end result.</blockquote><p style="margin-top:24px"><b>Sarah</b><br><span class="muted">Homeowner, stair remodel</span></p></div>
+  </section>
+
+  <section class="section" id="about" data-nav="about">
+    <div class="wrap about">
+      <img src="../../src/assets/images/everwood-team-portrait.jpg" alt="">
+      <div><p class="eyebrow">The family behind the floors</p><h2 class="h2" style="margin-top:14px">Garnet, Neil and a shop in Grand Valley.</h2><p class="muted" style="margin-top:20px;max-width:46ch">Garnet Gaudet grew up on a working farm, earned his Red Seal in finish carpentry and spent years in high-end cabinetry and furniture making. He started Everwood with his father-in-law, Neil, who brings over 30 years of woodworking of his own.</p><a class="link" href="#">Our story</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="journal" data-nav="journal" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Journal</p><h2 class="h2">Notes from the floor.</h2></div><a class="link" href="#">All notes</a></div>
+      <div class="notes">
+        <div><img src="../../src/assets/images/chevron-floor-dining.jpg" alt=""><h3 class="h3">Herringbone, chevron or Versailles: how to choose</h3></div>
+        <div><img src="../../src/assets/images/reclaimed-plank-closeup-banner.jpg" alt=""><h3 class="h3">Why reclaimed wood behaves differently</h3></div>
+        <div><img src="../../src/assets/images/custom-finish-stain-sample-boards.jpg" alt=""><h3 class="h3">Oil stain or penetrating oil: choosing a finish</h3></div>
+        <div><img src="../../src/assets/images/walnut-and-maple-block-steps.jpg" alt=""><h3 class="h3">Recap or rebuild: what your stairs need</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta" id="start">
+    <div class="wrap"><p class="eyebrow">Tell us about your floor</p><h2 class="h2">Start with a visit and a measure.</h2><a class="btn btn-brass" href="#">Start a project</a></div>
+  </section>
+</main>
+<footer><div class="wrap">Everwood Custom Contracting · Grand Valley, Ontario · 519-216-1578</div></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav = document.getElementById('fnav');
+const items = [...nav.querySelectorAll('li')];
+const sections = [...document.querySelectorAll('[data-nav]')];
+function setSide(side) {
+  document.body.className = 'side-' + side;
+  document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === side));
+}
+document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => setSide(b.dataset.side)));
+function update() {
+  const y = scrollY, vh = innerHeight;
+  // Links unfold one by one over the first ~0.9 screen of scrolling, and fold away on the way back up.
+  const p = reduce ? 1 : Math.min(1, Math.max(0, (y - vh * 0.15) / (vh * 0.75)));
+  items.forEach((li, i) => li.classList.toggle('in', p > (i + 0.5) / items.length));
+  nav.classList.toggle('unfolded', p > 0.15);
+  // Quiet brass dot beside the section being read.
+  const mid = y + vh * 0.4; let active = null;
+  sections.forEach(s => { if (mid >= s.offsetTop && mid < s.offsetTop + s.offsetHeight) active = s.dataset.nav; });
+  items.forEach(li => { const a = li.querySelector('a'); if (li.dataset.for === active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+}
+addEventListener('scroll', update, { passive: true });
+addEventListener('resize', update);
+setSide(new URLSearchParams(location.search).get('side') || 'left');
+update();
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@ Every placeholder used on the site is listed here. Kept current at every checkpo
 | `[Founded: year]` | About growth rings | Year Everwood Custom Contracting started |
 | `[Year: confirm]` on each growth ring | About growth rings | Rough years for: farm childhood, first wood shop summers, Red Seal, cabinetry years, flooring company years, Neil joining, first patterned floor, first Muskoka job |
 | `[Email: confirm with owner]` | Footer (live now), Start a project confirmation | Public email address |
+| `[X account: confirm with owner]` | Footer (round 23 exploration), X link marked with a dashed outline | Does Everwood have an X account? Handle and URL |
 | `[Location: confirm]` | Every case study facts panel | Town for each project |
 | `[Species: confirm]` | Every case study facts panel | Wood species for each project |
 | `[Area: confirm]` | Every case study facts panel | Approximate square footage |

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Everwood · Round 19 · Phone layouts side by side</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/fraunces/opsz.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/manrope/index.css">
+<style>
+  body{margin:0;background:#E4DCCF;color:#2B1E16;font:400 15px/1.5 'Manrope Variable',system-ui,sans-serif}
+  header{padding:28px 40px 8px;max-width:1320px;margin:0 auto}
+  h1{font:400 2rem/1.1 'Fraunces Variable',Georgia,serif;margin:0}
+  header p{margin:8px 0 0;color:#5E4F44;max-width:80ch}
+  .row{display:flex;gap:36px;justify-content:center;padding:24px 20px 48px;flex-wrap:wrap}
+  figure{margin:0}
+  figcaption{margin-bottom:12px}
+  figcaption b{display:block;font:500 1.25rem 'Fraunces Variable',Georgia,serif}
+  figcaption span{font-size:.85rem;color:#5E4F44;display:block;max-width:390px}
+  .phone{width:390px;height:780px;border:10px solid #2B1E16;background:#2B1E16;box-shadow:0 30px 60px -30px rgba(43,30,22,.6)}
+  iframe{width:390px;height:780px;border:0;display:block;background:#F5F1EA}
+  .tag{display:inline-block;font:700 .62rem 'Manrope Variable';letter-spacing:.14em;text-transform:uppercase;background:#A8834A;color:#2B1E16;padding:.35em .6em;margin-bottom:6px}
+  .ctl{display:flex;gap:4px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .ctl span{font:700 .7rem 'Manrope Variable';letter-spacing:.14em;text-transform:uppercase;margin-right:10px;min-width:170px}
+  .ctl button{border:1px solid #2B1E16;background:none;padding:.5em .8em;font:700 .8rem 'Manrope Variable';cursor:pointer;color:#2B1E16}
+  .ctl button[aria-pressed=true]{background:#A8834A;border-color:#A8834A}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phone layouts, round 19</h1>
+  <p>Scroll inside each phone. The three phones are the three phone layouts from round 18. Use the buttons to switch the new process diagram and the notes layout in all three at once.</p>
+  <div class="ctl"><span>How a job runs</span><button data-k="p" data-v="a" aria-pressed="true">A · Staircase</button><button data-k="p" data-v="b" aria-pressed="false">B · Chevron arrows</button><button data-k="p" data-v="c" aria-pressed="false">C · Winding path</button></div>
+  <div class="ctl"><span>Notes from the floor</span><button data-k="j" data-v="a" aria-pressed="true">A · Strip under the story</button><button data-k="j" data-v="b" aria-pressed="false">B · Beside the story</button></div>
+</header>
+<div class="row">
+  <figure>
+    <figcaption><span class="tag">A</span><b>Swipe</b><span>Work, Services, Process and Journal become rows you swipe sideways, with a brass line showing how far along you are. The shortest page.</span></figcaption>
+    <div class="phone"><iframe data-m="a" src="index.html?embed&m=a&p=a&j=a" title="Option A, Swipe"></iframe></div>
+  </figure>
+  <figure>
+    <figcaption><span class="tag">B</span><b>Stack</b><span>Work photos pile up on each other as you scroll, like boards being laid. Services in two columns. The process steps climb like a staircase.</span></figcaption>
+    <div class="phone"><iframe data-m="b" src="index.html?embed&m=b&p=a&j=a" title="Option B, Stack"></iframe></div>
+  </figure>
+  <figure>
+    <figcaption><span class="tag">C</span><b>Magazine</b><span>Edge-to-edge photos with the caption on a frosted card, like the testimonials. Services as a numbered list. Process down a brass line.</span></figcaption>
+    <div class="phone"><iframe data-m="c" src="index.html?embed&m=c&p=a&j=a" title="Option C, Magazine"></iframe></div>
+  </figure>
+</div>
+<script>
+const st={p:'a',j:'a'};
+document.querySelectorAll('.ctl button').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.k]=b.dataset.v;
+  document.querySelectorAll(`.ctl button[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('iframe').forEach(f=>f.src=`index.html?embed&m=${f.dataset.m}&p=${st.p}&j=${st.j}`);}));
+</script>
+</body>
+</html>
